@@ -53,6 +53,12 @@ Operations-only admin (Bearer, non-editorial): `POST /admin/rebuild`, `/admin/se
 
 Snapshot payloads are strict (`deny_unknown_fields`): protocol 1, install_id, consent_version 1, catalog_version, optional distro_family/session/window_days/snapshot_id/client_version, tools with id and buckets 0..6, and optional stack ids. One snapshot per installation per day; duplicates are idempotent. Unknown fields return 400. Cells below `k_min` are never stored in public aggregates.
 
+## Ranking, windows and API contract
+
+- `site-lift-v1` computes lift edges for four windows: **7, 30, 90 and 365 days** (`lift_edges.window_days`; daily usage/coverage retained for 365 days). Pass `?window=7|30|90|365` to `GET /v1/lift` and `GET /v1/trends`; HTML `/trends?window=...` has window links. Invalid windows return `400 invalid_window`; pages default to 30 days.
+- **Outcome-weighted ranking**: aggregated `recommendation_events` (shown vs accepted, 365-day horizon) give each software an `outcome_lift` versus its baseline adoption share. `outcome_weight = sqrt(outcome_lift).clamp(0.6, 1.6)` only once there are at least 10 impressions (otherwise 1.0). Lift edges are ordered by `score = ci_low * outcome_weight`, never raw popularity; API edges expose `outcome_weight`, `outcome_lift` and `score` alongside observed/expected/lift/`ci_low`.
+- **OpenAPI 3.1**: `GET /openapi.json` (served from `assets/openapi.json`) documents public reads, ingestion, suggestions and non-editorial operations endpoints.
+
 ## Curation model: automated metadata + public suggestions (no editorial admin)
 
 There is no editorial admin curation workflow. Catalog breadth comes from:

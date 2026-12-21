@@ -5,7 +5,7 @@ use sqlx::{PgPool, Row};
 use std::collections::{HashMap, HashSet};
 
 const PSEUDO: f64 = 20.0;
-const WINDOW_DAYS: i64 = 30;
+pub const WINDOWS: [i64; 4] = [7, 30, 90, 365];
 
 fn wilson_low(k: f64, n: f64, z: f64) -> f64 {
     if n <= 0.0 { return 0.0; }
@@ -27,11 +27,19 @@ fn lower_ci(observed: f64, n_s: f64, p: f64) -> f64 {
     (wilson_low(observed, n_s, 1.96) / p).min(lift_value(observed, n_s, p))
 }
 
+pub fn outcome_weight(impressions: i64, accepted: i64, baseline_share: f64) -> (f64, f64) {
+    if impressions <= 0 || baseline_share <= 0.0 { return (1.0, 1.0); }
+    let rate = (accepted as f64 + 1.0) / (impressions as f64 + 2.0);
+    let outcome_lift = (rate / baseline_share).clamp(0.25, 4.0);
+    // Dampen feedback influence and ignore tiny samples until >= 10 impressions.
+    let weight = if impressions >= 10 { outcome_lift.sqrt().clamp(0.6, 1.6) } else { 1.0 };
+    (weight, outcome_lift)
+}
+
 pub async fn rebuild_aggregates(pool: &PgPool) -> Result<(), sqlx::Error> {
     let k_min = std::env::var("RECCE_K_MIN").ok().and_then(|v| v.parse::<i64>().ok()).unwrap_or(20);
-    let start = day_offset(WINDOW_DAYS);
+    let long_start = day_offset(365);
 
-    // Load software metadata for context matching.
     let sw_rows = sqlx::query("SELECT id, categories, tags FROM software").fetch_all(pool).await?;
     let mut sw_tags: HashMap<String, HashSet<String>> = HashMap::new();
     for row in sw_rows {
@@ -46,28 +54,20 @@ pub async fn rebuild_aggregates(pool: &PgPool) -> Result<(), sqlx::Error> {
         }
         sw_tags.insert(id, set);
     }
+    let contexts = sqlx::query("SELECT slug, definition_json FROM contexts ORDER BY slug").fetch_all(pool).await?;
 
-    // Distinct (installation, tool) pairs from native recce snapshots in window.
-    let rows = sqlx::query(
-        "SELECT DISTINCT s.installation_id, st.software_id
-         FROM snapshots s
-         JOIN snapshot_tools st ON st.snapshot_id=s.id
-         JOIN installations i ON i.id=s.installation_id
-         WHERE s.source='recce' AND s.day >= $1 AND i.revoked_at IS NULL"
-    ).bind(&start).fetch_all(pool).await?;
-    let mut install_tools: HashMap<String, HashSet<String>> = HashMap::new();
-    for row in rows {
-        let inst: String = row.get(0);
-        let tool: String = row.get(1);
-        install_tools.entry(inst).or_default().insert(tool);
-    }
-    let total_installations = install_tools.len() as f64;
-    let mut pop_counts: HashMap<String, i64> = HashMap::new();
-    for tools in install_tools.values() {
-        for t in tools { *pop_counts.entry(t.clone()).or_insert(0) += 1; }
+    // Outcome feedback weights from recent explicit recommendation events (365d).
+    let mut outcome_stats: HashMap<String, (i64, i64)> = HashMap::new();
+    let frows = sqlx::query(
+        "SELECT software_id, COALESCE(SUM(impressions),0)::bigint, COALESCE(SUM(accepted),0)::bigint
+         FROM recommendation_events WHERE day >= $1 GROUP BY software_id"
+    ).bind(day_offset(365)).fetch_all(pool).await?;
+    for r in frows {
+        outcome_stats.insert(r.get::<String,_>(0), (r.get::<i64,_>(1), r.get::<i64,_>(2)));
     }
 
-    // usage_daily: only cells with >= k_min distinct installations are stored (k-anonymity).
+    // Daily usage, coverage and co-occurrence are retained for the full 365-day horizon;
+    // trend endpoints filter by the requested window.
     sqlx::query("DELETE FROM usage_daily").execute(pool).await?;
     sqlx::query(
         "INSERT INTO usage_daily(day,software_id,devices,runs_bucket_sum,focus_bucket_sum,stack_count)
@@ -78,9 +78,8 @@ pub async fn rebuild_aggregates(pool: &PgPool) -> Result<(), sqlx::Error> {
            AND NOT EXISTS (SELECT 1 FROM installations i WHERE i.id=s.installation_id AND i.revoked_at IS NOT NULL)
          GROUP BY s.day, st.software_id
          HAVING COUNT(DISTINCT s.installation_id) >= $2"
-    ).bind(&start).bind(k_min).execute(pool).await?;
+    ).bind(&long_start).bind(k_min).execute(pool).await?;
 
-    // source_coverage
     sqlx::query("DELETE FROM source_coverage").execute(pool).await?;
     sqlx::query(
         "INSERT INTO source_coverage(source,day,installations)
@@ -88,93 +87,120 @@ pub async fn rebuild_aggregates(pool: &PgPool) -> Result<(), sqlx::Error> {
          FROM snapshots s JOIN installations i ON i.id=s.installation_id
          WHERE i.revoked_at IS NULL AND s.day >= $1
          GROUP BY s.source, s.day"
-    ).bind(&start).execute(pool).await?;
+    ).bind(&long_start).execute(pool).await?;
 
-    // lift edges by context
     sqlx::query("DELETE FROM lift_edges").execute(pool).await?;
-    if total_installations >= k_min as f64 {
-        let contexts = sqlx::query("SELECT slug, definition_json FROM contexts ORDER BY slug").fetch_all(pool).await?;
-        let mut edges: Vec<(String, String, i64, f64, f64, f64)> = Vec::new();
-        for row in contexts {
-            let slug: String = row.get("slug");
-            let def: Value = row.try_get("definition_json").unwrap_or_else(|_| json!({}));
-            let cohort: Vec<&HashSet<String>> = if def.get("all").and_then(|v| v.as_bool()).unwrap_or(false) {
-                install_tools.values().collect()
-            } else {
-                let want_tools: HashSet<String> = def.get("tools").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_lowercase())).collect()).unwrap_or_default();
-                let want_tags: HashSet<String> = ["tags", "categories"].iter().flat_map(|k| {
-                    def.get(*k).and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_lowercase())).collect::<Vec<_>>()).unwrap_or_default()
-                }).collect();
-                install_tools.values().filter(|tools| {
-                    tools.iter().any(|t| {
-                        want_tools.contains(&t.to_lowercase()) || sw_tags.get(t).map(|s| s.iter().any(|x| want_tags.contains(x))).unwrap_or(false)
-                    })
-                }).collect()
-            };
-            let n_s = cohort.len() as f64;
-            if n_s < k_min as f64 { continue; }
-            let mut observed: HashMap<String, i64> = HashMap::new();
-            for tools in &cohort { for t in *tools { *observed.entry(t.clone()).or_insert(0) += 1; } }
-            for (cand, obs) in observed {
-                if obs < k_min { continue; }
-                let pop = *pop_counts.get(&cand).unwrap_or(&0);
-                if pop <= 0 { continue; }
-                let p = pop as f64 / total_installations;
-                let expected = p * n_s;
-                let lift = lift_value(obs as f64, n_s, p);
-                let ci_low = lower_ci(obs as f64, n_s, p);
-                edges.push((slug.clone(), cand, obs, expected, lift, ci_low));
-            }
-        }
-        let mut tx = pool.begin().await?;
-        for (ctx, cand, obs, expected, lift, ci_low) in edges {
-            sqlx::query(
-                "INSERT INTO lift_edges(context,subject,candidate,observed,expected,support,lift,ci_low,algorithm)
-                 VALUES($1,'*',$2,$3,$4,$5,$6,$7,'site-lift-v1')
-                 ON CONFLICT(context,subject,candidate) DO UPDATE SET observed=EXCLUDED.observed, expected=EXCLUDED.expected,
-                   support=EXCLUDED.support, lift=EXCLUDED.lift, ci_low=EXCLUDED.ci_low, computed_at=now()"
-            ).bind(ctx).bind(cand).bind(obs).bind(expected).bind(obs).bind(lift).bind(ci_low).execute(&mut *tx).await?;
-        }
-        tx.commit().await?;
-    }
-
-    // Pairwise co-occurrence across all active installations.
     sqlx::query("DELETE FROM stack_cooccurrence").execute(pool).await?;
-    if total_installations >= k_min as f64 {
-        let mut pair_counts: HashMap<(String, String), i64> = HashMap::new();
+    let mut install_tools_30: Option<(HashMap<String, HashSet<String>>, HashMap<String, i64>, f64)> = None;
+
+    for window in WINDOWS {
+        let start = day_offset(window);
+        let rows = sqlx::query(
+            "SELECT DISTINCT s.installation_id, st.software_id
+             FROM snapshots s
+             JOIN snapshot_tools st ON st.snapshot_id=s.id
+             JOIN installations i ON i.id=s.installation_id
+             WHERE s.source='recce' AND s.day >= $1 AND i.revoked_at IS NULL"
+        ).bind(&start).fetch_all(pool).await?;
+        let mut install_tools: HashMap<String, HashSet<String>> = HashMap::new();
+        for row in rows {
+            install_tools.entry(row.get::<String,_>(0)).or_default().insert(row.get::<String,_>(1));
+        }
+        let total_installations = install_tools.len() as f64;
+        let mut pop_counts: HashMap<String, i64> = HashMap::new();
         for tools in install_tools.values() {
-            let mut v: Vec<&String> = tools.iter().collect();
-            v.sort();
-            for i in 0..v.len() {
-                for j in (i + 1)..v.len() {
-                    *pair_counts.entry((v[i].clone(), v[j].clone())).or_insert(0) += 1;
+            for t in tools { *pop_counts.entry(t.clone()).or_insert(0) += 1; }
+        }
+        if total_installations >= k_min as f64 {
+            let mut edges: Vec<(String, String, i64, f64, f64, f64, f64, f64)> = Vec::new();
+            for row in &contexts {
+                let slug: String = row.get("slug");
+                let def: Value = row.try_get("definition_json").unwrap_or_else(|_| json!({}));
+                let cohort: Vec<&HashSet<String>> = if def.get("all").and_then(|v| v.as_bool()).unwrap_or(false) {
+                    install_tools.values().collect()
+                } else {
+                    let want_tools: HashSet<String> = def.get("tools").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_lowercase())).collect()).unwrap_or_default();
+                    let want_tags: HashSet<String> = ["tags", "categories"].iter().flat_map(|k| {
+                        def.get(*k).and_then(|v| v.as_array()).map(|a| {
+                            a.iter().filter_map(|x| x.as_str().map(|s| s.to_lowercase())).collect::<Vec<_>>()
+                        }).unwrap_or_default()
+                    }).collect();
+                    install_tools.values().filter(|tools| {
+                        tools.iter().any(|t| {
+                            want_tools.contains(&t.to_lowercase()) || sw_tags.get(t).map(|s| s.iter().any(|x| want_tags.contains(x))).unwrap_or(false)
+                        })
+                    }).collect()
+                };
+                let n_s = cohort.len() as f64;
+                if n_s < k_min as f64 { continue; }
+                let mut observed: HashMap<String, i64> = HashMap::new();
+                for tools in &cohort { for t in *tools { *observed.entry(t.clone()).or_insert(0) += 1; } }
+                for (cand, obs) in observed {
+                    if obs < k_min { continue; }
+                    let pop = *pop_counts.get(&cand).unwrap_or(&0);
+                    if pop <= 0 { continue; }
+                    let p = pop as f64 / total_installations;
+                    let expected = p * n_s;
+                    let lift = lift_value(obs as f64, n_s, p);
+                    let ci_low = lower_ci(obs as f64, n_s, p);
+                    let (imp, acc) = outcome_stats.get(&cand).copied().unwrap_or((0, 0));
+                    let (ow, ol) = outcome_weight(imp, acc, p);
+                    edges.push((slug.clone(), cand, obs, expected, lift, ci_low, ow, ol));
                 }
             }
+            let mut tx = pool.begin().await?;
+            for (ctx, cand, obs, expected, lift, ci_low, ow, ol) in edges {
+                sqlx::query(
+                    "INSERT INTO lift_edges(context,subject,candidate,observed,expected,support,lift,ci_low,algorithm,window_days,outcome_weight,outcome_lift)
+                     VALUES($1,'*',$2,$3,$4,$5,$6,$7,'site-lift-v1',$8,$9,$10)
+                     ON CONFLICT(context,subject,candidate,window_days) DO UPDATE SET observed=EXCLUDED.observed, expected=EXCLUDED.expected,
+                       support=EXCLUDED.support, lift=EXCLUDED.lift, ci_low=EXCLUDED.ci_low, outcome_weight=EXCLUDED.outcome_weight,
+                       outcome_lift=EXCLUDED.outcome_lift, computed_at=now()"
+                ).bind(ctx).bind(cand).bind(obs).bind(expected).bind(obs).bind(lift).bind(ci_low).bind(window).bind(ow).bind(ol).execute(&mut *tx).await?;
+            }
+            tx.commit().await?;
         }
-        let mut pairs: Vec<(String, String, i64, f64, f64, f64)> = Vec::new();
-        for ((a, b), obs) in pair_counts {
-            if obs < k_min { continue; }
-            let pa = *pop_counts.get(&a).unwrap_or(&0) as f64 / total_installations;
-            let pb = *pop_counts.get(&b).unwrap_or(&0) as f64 / total_installations;
-            let pab = pa * pb;
-            if pab <= 0.0 { continue; }
-            let expected = pab * total_installations;
-            let lift = lift_value(obs as f64, total_installations, pab);
-            let ci_low = lower_ci(obs as f64, total_installations, pab);
-            pairs.push((a, b, obs, expected, lift, ci_low));
+        if window == 30 { install_tools_30 = Some((install_tools, pop_counts, total_installations)); }
+    }
+
+    // Pairwise co-occurrence across all active 30-day installations.
+    if let Some((install_tools, pop_counts, total_installations)) = install_tools_30 {
+        if total_installations >= k_min as f64 {
+            let mut pair_counts: HashMap<(String, String), i64> = HashMap::new();
+            for tools in install_tools.values() {
+                let mut v: Vec<&String> = tools.iter().collect();
+                v.sort();
+                for i in 0..v.len() {
+                    for j in (i + 1)..v.len() {
+                        *pair_counts.entry((v[i].clone(), v[j].clone())).or_insert(0) += 1;
+                    }
+                }
+            }
+            let mut pairs: Vec<(String, String, i64, f64, f64, f64)> = Vec::new();
+            for ((a, b), obs) in pair_counts {
+                if obs < k_min { continue; }
+                let pa = *pop_counts.get(&a).unwrap_or(&0) as f64 / total_installations;
+                let pb = *pop_counts.get(&b).unwrap_or(&0) as f64 / total_installations;
+                let pab = pa * pb;
+                if pab <= 0.0 { continue; }
+                let expected = pab * total_installations;
+                let lift = lift_value(obs as f64, total_installations, pab);
+                let ci_low = lower_ci(obs as f64, total_installations, pab);
+                pairs.push((a, b, obs, expected, lift, ci_low));
+            }
+            pairs.sort_by(|x, y| y.5.partial_cmp(&x.5).unwrap_or(std::cmp::Ordering::Equal));
+            pairs.truncate(2000);
+            let mut tx = pool.begin().await?;
+            for (a, b, obs, expected, lift, ci_low) in pairs {
+                sqlx::query(
+                    "INSERT INTO stack_cooccurrence(context,a,b,observed,expected,support,lift,ci_low)
+                     VALUES('global',$1,$2,$3,$4,$5,$6,$7)
+                     ON CONFLICT(context,a,b) DO UPDATE SET observed=EXCLUDED.observed, expected=EXCLUDED.expected, support=EXCLUDED.support,
+                       lift=EXCLUDED.lift, ci_low=EXCLUDED.ci_low, computed_at=now()"
+                ).bind(a).bind(b).bind(obs).bind(expected).bind(obs).bind(lift).bind(ci_low).execute(&mut *tx).await?;
+            }
+            tx.commit().await?;
         }
-        pairs.sort_by(|x, y| y.5.partial_cmp(&x.5).unwrap_or(std::cmp::Ordering::Equal));
-        pairs.truncate(2000);
-        let mut tx = pool.begin().await?;
-        for (a, b, obs, expected, lift, ci_low) in pairs {
-            sqlx::query(
-                "INSERT INTO stack_cooccurrence(context,a,b,observed,expected,support,lift,ci_low)
-                 VALUES('global',$1,$2,$3,$4,$5,$6,$7)
-                 ON CONFLICT(context,a,b) DO UPDATE SET observed=EXCLUDED.observed, expected=EXCLUDED.expected, support=EXCLUDED.support,
-                   lift=EXCLUDED.lift, ci_low=EXCLUDED.ci_low, computed_at=now()"
-            ).bind(a).bind(b).bind(obs).bind(expected).bind(obs).bind(lift).bind(ci_low).execute(&mut *tx).await?;
-        }
-        tx.commit().await?;
     }
     Ok(())
 }
@@ -308,6 +334,17 @@ mod tests {
         let low = wilson_low(12.0, 20.0, 1.96);
         assert!(low < 0.6 && low > 0.3, "wilson low {low}");
         assert_eq!(wilson_low(0.0, 0.0, 1.96), 0.0);
+    }
+
+    #[test]
+    fn outcome_weight_dampens_and_ignores_small_samples() {
+        assert_eq!(outcome_weight(3, 3, 0.2), (1.0, outcome_weight(3, 3, 0.2).1));
+        let (w, ol) = outcome_weight(100, 60, 0.2);
+        assert!(w > 1.0 && w <= 1.6, "weight {w}");
+        assert!(ol > 1.0);
+        let (w2, ol2) = outcome_weight(100, 2, 0.6);
+        assert!(w2 < 1.0 && w2 >= 0.6, "weight {w2}");
+        assert!(ol2 < 1.0);
     }
 
     #[test]

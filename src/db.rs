@@ -6,6 +6,7 @@ use sqlx::{PgPool, Row};
 pub async fn migrate(pool: &PgPool) -> Result<(), sqlx::Error> {
     sqlx::raw_sql(include_str!("../migrations/0001_init.sql")).execute(pool).await?;
     sqlx::raw_sql(include_str!("../migrations/0002_suggestions.sql")).execute(pool).await?;
+    sqlx::raw_sql(include_str!("../migrations/0003_ranking_windows.sql")).execute(pool).await?;
     Ok(())
 }
 

@@ -74,8 +74,7 @@ pub async fn home(State(state): State<AppState>) -> AppResult<Html<String>> {
     let since = day_offset(30);
     let rising_rows = sqlx::query(
         "SELECT l.context, l.candidate, COALESCE(s.name,l.candidate), l.observed, l.expected, l.support, l.lift, l.ci_low
-         FROM lift_edges l LEFT JOIN software s ON s.id=l.candidate
-         WHERE l.context <> 'all' AND l.support >= $1 ORDER BY l.ci_low DESC, l.lift DESC LIMIT 10"
+         FROM lift_edges l LEFT JOIN software s ON s.id=l.candidate WHERE l.window_days=30 AND l.context <> 'all' AND l.support >= $1 ORDER BY (l.ci_low * l.outcome_weight) DESC, l.ci_low DESC, l.lift DESC LIMIT 10"
     ).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
     let mut rising = String::new();
     for r in rising_rows {
@@ -185,7 +184,7 @@ pub async fn software_detail(State(state): State<AppState>, Path(slug): Path<Str
         peer_html.push_str(&format!("<tr><td><a href=\"/software/{}\">{}</a></td><td>{}</td><td>{}</td><td><span class=\"badge good\">{}×</span></td><td>{}</td><td>{}</td></tr>", urlenc(&peer), esc(&pname), r.get::<i64,_>(2), fmt2(r.get::<f64,_>(3)), fmt2(r.get::<f64,_>(5)), fmt2(r.get::<f64,_>(6)), r.get::<i64,_>(4)));
     }
     if peer_html.is_empty() { peer_html = "<tr><td colspan=\"6\">no co-occurrence cells above support threshold</td></tr>".into(); }
-    let lifted = sqlx::query("SELECT context, observed, expected, support, lift, ci_low FROM lift_edges WHERE candidate=$1 AND support >= $2 ORDER BY ci_low DESC, lift DESC LIMIT 12").bind(&id).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
+    let lifted = sqlx::query("SELECT context, observed, expected, support, lift, ci_low FROM lift_edges WHERE candidate=$1 AND support >= $2 AND window_days=30 ORDER BY ci_low DESC, lift DESC LIMIT 12").bind(&id).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
     let mut lift_html = String::new();
     for r in lifted {
         lift_html.push_str(&format!("<tr><td><a href=\"/stacks/{}\">{}</a></td><td>{}</td><td>{}</td><td><span class=\"badge good\">{}×</span></td><td>{}</td><td>{}</td></tr>", urlenc(&r.get::<String,_>(0)), esc(&r.get::<String,_>(0)), r.get::<i64,_>(1), fmt2(r.get::<f64,_>(2)), fmt2(r.get::<f64,_>(4)), fmt2(r.get::<f64,_>(5)), r.get::<i64,_>(3)));
@@ -221,7 +220,7 @@ async fn context_page(state: &AppState, slug: &str, expected: &str) -> AppResult
     let Some(row) = row else { return Err(AppError::new(axum::http::StatusCode::NOT_FOUND, "not_found", format!("unknown context: {slug}"))); };
     let kind: String = row.get("kind");
     if kind != expected { return Err(AppError::new(axum::http::StatusCode::NOT_FOUND, "not_found", format!("{slug} is not a {expected}"))); }
-    let edges = lift_edges_for(&state.pool, slug, 50).await?;
+    let edges = lift_edges_for(&state.pool, slug, 50, 30).await?;
     let mut rows = String::new();
     for e in &edges {
         let cand = e["candidate"].as_str().unwrap_or("");
@@ -306,8 +305,10 @@ pub async fn compare(State(state): State<AppState>, Query(q): Query<HashMap<Stri
     Ok(Html(page("Compare — recce", "compare", "Compare adoption and lift between two software tools.", &body)))
 }
 
-pub async fn trends(State(state): State<AppState>) -> AppResult<Html<String>> {
-    let rows = sqlx::query("SELECT day, COUNT(DISTINCT software_id) AS tools, SUM(devices)::bigint AS device_tool_pairs, SUM(runs_bucket_sum)::bigint AS runs_bucket_sum FROM usage_daily WHERE devices >= $1 GROUP BY day ORDER BY day ASC").bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
+pub async fn trends(State(state): State<AppState>, Query(q): Query<HashMap<String, String>>) -> AppResult<Html<String>> {
+    let window = q.get("window").and_then(|v| v.parse::<i64>().ok()).filter(|v| [7, 30, 90, 365].contains(v)).unwrap_or(30);
+    let start = day_offset(window);
+    let rows = sqlx::query("SELECT day, COUNT(DISTINCT software_id) AS tools, SUM(devices)::bigint AS device_tool_pairs, SUM(runs_bucket_sum)::bigint AS runs_bucket_sum FROM usage_daily WHERE devices >= $1 AND day >= $2 GROUP BY day ORDER BY day ASC").bind(state.k_min).bind(&start).fetch_all(&state.pool).await.map_err(db_err)?;
     let mut vals = Vec::new();
     let mut table = String::new();
     for r in &rows {
@@ -317,16 +318,17 @@ pub async fn trends(State(state): State<AppState>) -> AppResult<Html<String>> {
     }
     if table.is_empty() { table = "<tr><td colspan=\"4\">no cells above k</td></tr>".into(); }
     let spark = sparkline(&vals, 520, 56);
-    let rising = sqlx::query("SELECT l.context, l.candidate, COALESCE(s.name,l.candidate), l.observed, l.expected, l.support, l.lift, l.ci_low FROM lift_edges l LEFT JOIN software s ON s.id=l.candidate WHERE l.support >= $1 ORDER BY l.ci_low DESC, l.lift DESC LIMIT 20").bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
+    let rising = sqlx::query("SELECT l.context, l.candidate, COALESCE(s.name,l.candidate), l.observed, l.expected, l.support, l.lift, l.ci_low FROM lift_edges l LEFT JOIN software s ON s.id=l.candidate WHERE l.window_days=$1 AND l.support >= $2 ORDER BY (l.ci_low * l.outcome_weight) DESC, l.ci_low DESC, l.lift DESC LIMIT 20").bind(window).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
     let mut rrows = String::new();
     for r in rising {
         rrows.push_str(&format!("<tr><td><a href=\"/software/{}\">{}</a></td><td><a href=\"/stacks/{}\">{}</a></td><td>{}</td><td>{}</td><td><span class=\"badge good\">{}×</span></td><td>{}</td><td>{}</td></tr>", urlenc(&r.get::<String,_>(1)), esc(&r.get::<String,_>(2)), urlenc(&r.get::<String,_>(0)), esc(&r.get::<String,_>(0)), r.get::<i64,_>(3), fmt2(r.get::<f64,_>(4)), fmt2(r.get::<f64,_>(6)), fmt2(r.get::<f64,_>(7)), r.get::<i64,_>(5)));
     }
-    let mix = sqlx::query("SELECT c.cat, COUNT(DISTINCT u.software_id) FROM usage_daily u JOIN software s ON s.id=u.software_id CROSS JOIN LATERAL jsonb_array_elements_text(s.categories) AS c(cat) WHERE u.devices >= $1 GROUP BY c.cat ORDER BY 2 DESC, c.cat LIMIT 12").bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
+    let mix = sqlx::query("SELECT c.cat, COUNT(DISTINCT u.software_id) FROM usage_daily u JOIN software s ON s.id=u.software_id CROSS JOIN LATERAL jsonb_array_elements_text(s.categories) AS c(cat) WHERE u.devices >= $1 AND u.day >= $2 GROUP BY c.cat ORDER BY 2 DESC, c.cat LIMIT 12").bind(state.k_min).bind(&start).fetch_all(&state.pool).await.map_err(db_err)?;
     let mut mix_html = String::new();
     let max_mix = mix.iter().map(|r| r.get::<i64,_>(1)).max().unwrap_or(1).max(1);
     for r in mix { mix_html.push_str(&format!("<tr><td>{}</td><td>{}</td><td><span class=\"mono\">{}</span></td></tr>", esc(&r.get::<String,_>(0)), r.get::<i64,_>(1), bar(r.get::<i64,_>(1) as f64, max_mix as f64, 24))); }
-    let body = format!(r#"<h1>Trends</h1><p>Daily aggregates only from cells with ≥ k={k} distinct installations. No precise timestamps, raw events or installation identifiers are exposed.</p>
+    let win_links = [7i64,30,90,365].iter().map(|w| format!("<a class=\"pill\" href=\"/trends?window={w}\">{w}d</a>")).collect::<Vec<_>>().join(" ");
+    let body = format!(r#"<h1>Trends</h1><p>Daily aggregates only from cells with ≥ k={k} distinct installations. Window: {window} days · {win_links}. No precise timestamps, raw events or installation identifiers are exposed.</p>
 <div class="card"><h3>Active tools per day</h3>{spark}</div>
 <h2>Daily coverage</h2><table><thead><tr><th>day</th><th>active tools</th><th>device-tool pairs</th><th>runs bucket Σ</th></tr></thead><tbody>{table}</tbody></table>
 <h2>Rising by lift</h2><div style="overflow-x:auto"><table><thead><tr><th>candidate</th><th>context</th><th>observed</th><th>expected</th><th>lift</th><th>CI low</th><th>support</th></tr></thead><tbody>{rrows}</tbody></table></div>
@@ -372,6 +374,7 @@ pub async fn api_docs(State(state): State<AppState>) -> Html<String> {
 <li><code>POST /v1/suggestions/:id/endorse</code> — pseudonymous community endorsement toward quorum</li>
 </ul>
 <h2>Operations admin (Bearer token, non-editorial)</h2><p class="small muted">There is no editorial admin curation. Catalog metadata comes from automated package-registry imports and usage-derived relations; public suggestions live at <a href="/suggestions">/suggestions</a>. The token below is only for operations: rebuilds, abuse blocklists, backup/deploy and automated catalog snapshots.</p><ul><li><code>POST /admin/rebuild</code>, <code>POST /admin/seed-demo</code>, <code>POST /admin/catalog/import</code> (automated registry snapshots), <code>POST /admin/blocklist</code> (abuse/security patterns only), <code>GET /admin/stats</code>, <code>GET /admin/audit</code></li></ul>
+<h2>OpenAPI</h2><p>Machine-readable contract: <a href="/openapi.json"><code>/openapi.json</code></a> (OpenAPI 3.1). Supports <code>window=7|30|90|365</code> on <code>/v1/lift</code> and <code>/v1/trends</code>; ordering is <code>ci_low * outcome_weight</code>.</p>
 <h2>Examples</h2><pre>curl -s {base}/v1/health | jq
 curl -s "{base}/v1/lift?context=rust-dev&amp;limit=10" | jq
 curl -s "{base}/v1/software/ripgrep" | jq '.adoption, .peers[:3]'
@@ -397,7 +400,7 @@ pub async fn privacy() -> Html<String> {
 pub async fn status_page(State(state): State<AppState>) -> AppResult<Html<String>> {
     let total = active_installations(&state.pool).await;
     let snaps: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM snapshots").fetch_one(&state.pool).await.unwrap_or(0);
-    let lift: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM lift_edges").fetch_one(&state.pool).await.unwrap_or(0);
+    let lift: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM lift_edges WHERE window_days=30").fetch_one(&state.pool).await.unwrap_or(0);
     let last: Option<String> = sqlx::query_scalar("SELECT MAX(day) FROM snapshots").fetch_one(&state.pool).await.ok().flatten();
     let body = format!(r#"<h1>Status</h1><div class="grid"><div class="card"><div class="stat">{total}</div><div class="stat-label">active installations</div></div><div class="card"><div class="stat">{snaps}</div><div class="stat-label">snapshots</div></div><div class="card"><div class="stat">{lift}</div><div class="stat-label">lift edges</div></div><div class="card"><div class="stat-label">latest data day</div><div class="big">{last}</div></div></div>
 <p class="small muted">Catalog {cv} · k_min={k} · model site-lift-v1 · today {today}</p><p><a class="pill" href="/v1/health">health JSON</a><a class="pill" href="/api">API docs</a><a class="pill" href="/sources">coverage</a></p>"#,

@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "recce public observatory API",
+    "version": "1.1.0",
+    "description": "Privacy-minimized software usage aggregations. Lift rankings use observed/expected with a=20 pseudo-count, k-min=20 suppression, and outcome-dampened confidence bounds (score = ci_low * outcome_weight).",
+    "license": {"name": "AGPL-3.0-or-later", "identifier": "AGPL-3.0-or-later"},
+    "contact": {"url": "https://github.com/8ullyMaguire/recce-site"}
+  },
+  "servers": [{"url": "https://recce.polarisocial.xyz"}],
+  "tags": [
+    {"name": "reads"}, {"name": "ingest"}, {"name": "suggestions"}, {"name": "operations"}
+  ],
+  "paths": {
+    "/v1/health": {"get": {"tags": ["reads"], "summary": "Health, model, catalog and protocol versions", "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Health"}}}}}}},
+    "/v1/status": {"get": {"tags": ["reads"], "summary": "Active installations and source coverage", "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+    "/v1/software": {"get": {"tags": ["reads"], "summary": "Search catalog", "parameters": [
+      {"name": "q", "in": "query", "schema": {"type": "string"}},
+      {"name": "category", "in": "query", "schema": {"type": "string"}},
+      {"name": "limit", "in": "query", "schema": {"type": "integer", "default": 50}},
+      {"name": "offset", "in": "query", "schema": {"type": "integer", "default": 0}}
+    ], "responses": {"200": {"description": "Software list", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SoftwareList"}}}}}}},
+    "/v1/software/{slug}": {"get": {"tags": ["reads"], "summary": "Software detail with adoption, series and outcome-weighted lift peers", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Detail", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SoftwareDetail"}}}}, "404": {"$ref": "#/components/responses/NotFound"}}}},
+    "/v1/stacks": {"get": {"tags": ["reads"], "summary": "Stack contexts", "responses": {"200": {"description": "OK"}}}},
+    "/v1/stacks/{slug}": {"get": {"tags": ["reads"], "summary": "Stack lift detail (30-day window)", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Context detail"}, "404": {"$ref": "#/components/responses/NotFound"}}}},
+    "/v1/tasks/{slug}": {"get": {"tags": ["reads"], "summary": "Task lift detail (30-day window)", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Context detail"}, "404": {"$ref": "#/components/responses/NotFound"}}}},
+    "/v1/lift": {"get": {"tags": ["reads"], "summary": "Lift edges for a context and time window, ranked by ci_low * outcome_weight", "parameters": [
+      {"name": "context", "in": "query", "schema": {"type": "string", "default": "all"}},
+      {"name": "window", "in": "query", "description": "Days window (7, 30, 90 or 365)", "schema": {"type": "integer", "enum": [7, 30, 90, 365], "default": 30}},
+      {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 200, "default": 25}}
+    ], "responses": {"200": {"description": "Lift edges", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LiftResponse"}}}}, "400": {"$ref": "#/components/responses/BadRequest"}, "404": {"$ref": "#/components/responses/NotFound"}}}},
+    "/v1/trends": {"get": {"tags": ["reads"], "summary": "Daily coverage, mix and rising lift for a window", "parameters": [{"name": "window", "in": "query", "schema": {"type": "integer", "enum": [7, 30, 90, 365], "default": 30}}], "responses": {"200": {"description": "Trends"}, "400": {"$ref": "#/components/responses/BadRequest"}}}},
+    "/v1/compare": {"get": {"tags": ["reads"], "summary": "Compare two software ids", "parameters": [
+      {"name": "a", "in": "query", "required": true, "schema": {"type": "string"}},
+      {"name": "b", "in": "query", "required": true, "schema": {"type": "string"}}
+    ], "responses": {"200": {"description": "Comparison"}, "404": {"$ref": "#/components/responses/NotFound"}}}},
+    "/v1/catalog": {"get": {"tags": ["reads"], "summary": "Versioned catalog snapshot with optional since version", "parameters": [{"name": "since", "in": "query", "schema": {"type": "string"}}], "responses": {"200": {"description": "Catalog"}}}},
+    "/v1/export": {"get": {"tags": ["reads"], "summary": "Aggregate export (JSON or CSV)", "parameters": [{"name": "format", "in": "query", "schema": {"type": "string", "enum": ["json", "csv"], "default": "json"}}], "responses": {"200": {"description": "Export"}}}},
+    "/v1/snapshots": {"post": {"tags": ["ingest"], "summary": "Submit minimized usage snapshot", "requestBody": {"$ref": "#/components/requestBodies/Snapshot"}, "responses": {"201": {"description": "Accepted"}, "200": {"description": "Duplicate"}, "400": {"$ref": "#/components/responses/BadRequest"}, "422": {"description": "Validation error"}, "429": {"description": "Rate limited"}}}},
+    "/v1/pkgstats": {"post": {"tags": ["ingest"], "summary": "pkgstats-compatible inventory-only submission with blocklists", "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"packages": {"type": "array", "items": {"type": "string"}}, "install_id": {"type": "string"}, "architecture": {"type": "string"}, "mirror": {"type": "string"}}}}}}, "responses": {"201": {"description": "Accepted"}, "400": {"$ref": "#/components/responses/BadRequest"}}}},
+    "/v1/feedback": {"post": {"tags": ["ingest"], "summary": "Aggregate recommendation outcomes (shown/accepted/kept/dismissed)", "responses": {"202": {"description": "Recorded"}, "400": {"$ref": "#/components/responses/BadRequest"}}}},
+    "/v1/forget": {"post": {"tags": ["ingest"], "summary": "Delete all evidence for an installation id and rebuild aggregates", "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["install_id"], "properties": {"install_id": {"type": "string"}}}}}}, "responses": {"200": {"description": "Removed or already absent"}}}},
+    "/v1/installations/{id}": {"delete": {"tags": ["ingest"], "summary": "Delete installation", "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Deleted"}}}},
+    "/v1/suggestions": {
+      "get": {"tags": ["suggestions"], "summary": "Public suggestion history", "parameters": [{"name": "software_id", "in": "query", "schema": {"type": "string"}}, {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["pending", "accepted", "rejected"]}}, {"name": "limit", "in": "query", "schema": {"type": "integer", "default": 50, "maximum": 200}}], "responses": {"200": {"description": "Suggestions"}}},
+      "post": {"tags": ["suggestions"], "summary": "Submit a source-backed suggestion; objective facts auto-verify, subjective edits need quorum=3", "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SuggestionInput"}}}}, "responses": {"201": {"description": "Applied automatically"}, "202": {"description": "Pending community quorum"}, "400": {"$ref": "#/components/responses/BadRequest"}, "404": {"$ref": "#/components/responses/NotFound"}}}
+    },
+    "/v1/suggestions/{id}/endorse": {"post": {"tags": ["suggestions"], "summary": "Endorse a pending suggestion with a pseudonym", "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}], "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["contributor_key"], "properties": {"contributor_key": {"type": "string", "minLength": 6}}}}}}, "responses": {"200": {"description": "Endorsement count and status"}}}},
+    "/admin/stats": {"get": {"tags": ["operations"], "security": [{"bearerAuth": []}], "summary": "Operations stats (non-editorial)", "responses": {"200": {"description": "Stats"}, "401": {"description": "Unauthorized"}}}},
+    "/admin/rebuild": {"post": {"tags": ["operations"], "security": [{"bearerAuth": []}], "summary": "Rebuild aggregates", "responses": {"200": {"description": "Rebuilt"}}}},
+    "/admin/audit": {"get": {"tags": ["operations"], "security": [{"bearerAuth": []}], "summary": "Audit log", "responses": {"200": {"description": "Audit"}}}},
+    "/admin/catalog/import": {"post": {"tags": ["operations"], "security": [{"bearerAuth": []}], "summary": "Import automated catalog snapshot", "responses": {"200": {"description": "Imported"}}}},
+    "/admin/blocklist": {"post": {"tags": ["operations"], "security": [{"bearerAuth": []}], "summary": "Update abuse/security package blocklist", "responses": {"200": {"description": "Updated"}}}}
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer"}},
+    "responses": {
+      "BadRequest": {"description": "Invalid input", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "NotFound": {"description": "Not found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+    },
+    "requestBodies": {
+      "Snapshot": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Snapshot"}}}}
+    },
+    "schemas": {
+      "Error": {"type": "object", "properties": {"error": {"type": "string"}, "detail": {"type": "string"}}},
+      "Health": {"type": "object", "properties": {"status": {"type": "string"}, "service": {"type": "string"}, "model": {"type": "string"}, "catalog_version": {"type": "string"}, "k_min": {"type": "integer"}, "admin_configured": {"type": "boolean"}, "protocols": {"type": "object"}}},
+      "SoftwareList": {"type": "object", "properties": {"total": {"type": "integer"}, "items": {"type": "array", "items": {"$ref": "#/components/schemas/Software"}}}},
+      "Software": {"type": "object", "properties": {"id": {"type": "string"}, "slug": {"type": "string"}, "name": {"type": "string"}, "summary": {"type": "string"}, "description": {"type": "string"}, "categories": {"type": "array", "items": {"type": "string"}}, "tags": {"type": "array", "items": {"type": "string"}}, "homepage": {"type": "string"}, "install_hint": {"type": "string"}, "package": {"type": "string"}, "kind": {"type": "string"}}},
+      "SoftwareDetail": {"allOf": [{"type": "object", "properties": {
+        "software": {"$ref": "#/components/schemas/Software"},
+        "adoption": {"type": "object", "properties": {"latest_devices": {"type": "integer"}, "active_installations": {"type": "integer"}, "share": {"type": "number"}, "support": {"type": "integer"}, "k_min": {"type": "integer"}, "ci_95_low": {"type": "number"}, "suppressed": {"type": "boolean"}}},
+        "series": {"type": "array", "items": {"type": "object"}},
+        "peers": {"type": "array", "items": {"type": "object"}},
+        "lift_edges": {"type": "array", "items": {"type": "object"}}
+      }}]},
+      "LiftEdge": {"type": "object", "properties": {
+        "context": {"type": "string"}, "candidate": {"type": "string"}, "observed": {"type": "integer"}, "expected": {"type": "number"},
+        "support": {"type": "integer"}, "lift": {"type": "number"}, "ci_low": {"type": "number"}, "algorithm": {"type": "string"},
+        "window_days": {"type": "integer", "enum": [7, 30, 90, 365]}, "outcome_weight": {"type": "number"}, "outcome_lift": {"type": "number"}, "score": {"type": "number"}
+      }},
+      "LiftResponse": {"type": "object", "properties": {"algorithm": {"type": "string"}, "window_days": {"type": "integer"}, "available_windows": {"type": "array", "items": {"type": "integer"}}, "k_min": {"type": "integer"}, "pseudo_count": {"type": "number"}, "edges": {"type": "array", "items": {"$ref": "#/components/schemas/LiftEdge"}}}},
+      "Snapshot": {"type": "object", "additionalProperties": false, "required": ["protocol", "install_id", "consent_version", "catalog_version"], "properties": {
+        "protocol": {"type": "integer", "const": 1}, "install_id": {"type": "string"}, "consent_version": {"type": "integer", "const": 1},
+        "catalog_version": {"type": "string"}, "snapshot_id": {"type": "string"}, "distro_family": {"type": "string"}, "session": {"type": "string"},
+        "window_days": {"type": "integer"}, "client_version": {"type": "string"},
+        "tools": {"type": "array", "maxItems": 200, "items": {"type": "object", "additionalProperties": false, "required": ["id"], "properties": {"id": {"type": "string"}, "runs_bucket": {"type": "integer", "minimum": 0, "maximum": 6}, "focus_bucket": {"type": "integer", "minimum": 0, "maximum": 6}}}},
+        "stack": {"type": "array", "maxItems": 200, "items": {"type": "string"}}
+      }},
+      "SuggestionInput": {"type": "object", "additionalProperties": false, "required": ["software_id", "field", "value", "source_url"], "properties": {
+        "software_id": {"type": "string"}, "field": {"type": "string", "enum": ["summary", "homepage", "category", "tag", "package", "relation"]},
+        "value": {"type": "string"}, "source_url": {"type": "string", "format": "uri"}, "reason": {"type": "string"}, "contributor_key": {"type": "string"}
+      }}
+    }
+  }
+}

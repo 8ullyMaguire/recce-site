@@ -66,14 +66,17 @@ pub async fn get_catalog(State(state): State<AppState>, headers: HeaderMap, Quer
 pub async fn get_lift(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<HashMap<String, String>>) -> AppResult<Response> {
     let context = q.get("context").cloned().unwrap_or_else(|| "all".into());
     let limit = q.get("limit").and_then(|v| v.parse::<i64>().ok()).unwrap_or(25).clamp(1, 200);
+    let window = parse_window(q.get("window").or_else(|| q.get("window_days")))?;
     let ctx = sqlx::query("SELECT slug,name,kind,description FROM contexts WHERE slug=$1").bind(&context).fetch_optional(&state.pool).await.map_err(db_err)?;
     let Some(ctx) = ctx else { return Err(AppError::new(StatusCode::NOT_FOUND, "unknown_context", format!("unknown context: {context}"))); };
-    let edges = lift_edges_for(&state.pool, &context, limit).await?;
+    let edges = lift_edges_for(&state.pool, &context, limit, window).await?;
     let out = json!({
         "context": {"slug": ctx.get::<String,_>(0), "name": ctx.get::<String,_>(1), "kind": ctx.get::<String,_>(2), "description": ctx.get::<String,_>(3)},
         "algorithm": "site-lift-v1",
+        "window_days": window,
+        "available_windows": [7, 30, 90, 365],
         "k_min": state.k_min,
-        "ordering": "ci_low desc (lower confidence bound of lift; never raw popularity)",
+        "ordering": "score desc where score = ci_low * outcome_weight; outcome_weight dampens lift using accepted/impression feedback (min 10 impressions); never raw popularity",
         "pseudo_count": 20.0,
         "support_threshold": state.k_min,
         "edges": edges,
@@ -81,15 +84,26 @@ pub async fn get_lift(State(state): State<AppState>, headers: HeaderMap, Query(q
     json_etag(&headers, &out, StatusCode::OK)
 }
 
-pub async fn lift_edges_for(pool: &sqlx::PgPool, context: &str, limit: i64) -> AppResult<Vec<Value>> {
+pub fn parse_window(raw: Option<&String>) -> AppResult<i64> {
+    let w = raw.map(|s| s.trim()).filter(|s| !s.is_empty()).unwrap_or("30");
+    match w.parse::<i64>() {
+        Ok(v) if [7, 30, 90, 365].contains(&v) => Ok(v),
+        _ => Err(AppError::bad("invalid_window", "window must be one of 7, 30, 90 or 365 days")),
+    }
+}
+
+pub async fn lift_edges_for(pool: &sqlx::PgPool, context: &str, limit: i64, window: i64) -> AppResult<Vec<Value>> {
     let rows = sqlx::query(
-        "SELECT context, candidate, observed, expected, support, lift, ci_low, algorithm, computed_at::text
-         FROM lift_edges WHERE context=$1 ORDER BY ci_low DESC, lift DESC, candidate LIMIT $2"
-    ).bind(context).bind(limit).fetch_all(pool).await.map_err(db_err)?;
+        "SELECT context, candidate, observed, expected, support, lift, ci_low, algorithm, computed_at::text, window_days, outcome_weight, outcome_lift, (ci_low * outcome_weight) AS score
+         FROM lift_edges WHERE context=$1 AND window_days=$3
+         ORDER BY (ci_low * outcome_weight) DESC, ci_low DESC, lift DESC, candidate LIMIT $2"
+    ).bind(context).bind(limit).bind(window).fetch_all(pool).await.map_err(db_err)?;
     Ok(rows.iter().map(|r| json!({
         "context": r.get::<String,_>(0), "candidate": r.get::<String,_>(1), "observed": r.get::<i64,_>(2),
         "expected": r.get::<f64,_>(3), "support": r.get::<i64,_>(4), "lift": r.get::<f64,_>(5),
-        "ci_low": r.get::<f64,_>(6), "algorithm": r.get::<String,_>(7), "computed_at": r.get::<String,_>(8)
+        "ci_low": r.get::<f64,_>(6), "algorithm": r.get::<String,_>(7), "computed_at": r.get::<String,_>(8),
+        "window_days": r.get::<i32,_>(9), "outcome_weight": r.get::<f64,_>(10),
+        "outcome_lift": r.get::<f64,_>(11), "score": r.get::<f64,_>(12)
     })).collect())
 }
 
@@ -151,7 +165,7 @@ pub async fn get_software_detail(State(state): State<AppState>, headers: HeaderM
         sqlx::query("SELECT CASE WHEN a=$1 THEN b ELSE a END AS peer, observed, expected, support, lift, ci_low FROM stack_cooccurrence WHERE context='global' AND (a=$1 OR b=$1) AND support >= $2 ORDER BY ci_low DESC, lift DESC LIMIT 12")
             .bind(&id).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({"peer": r.get::<String,_>(0), "observed": r.get::<i64,_>(1), "expected": r.get::<f64,_>(2), "support": r.get::<i64,_>(3), "lift": r.get::<f64,_>(4), "ci_low": r.get::<f64,_>(5)})).collect()
     } else { vec![] };
-    let lifted_from: Vec<Value> = sqlx::query("SELECT context, observed, expected, support, lift, ci_low FROM lift_edges WHERE candidate=$1 ORDER BY ci_low DESC, lift DESC LIMIT 12")
+    let lifted_from: Vec<Value> = sqlx::query("SELECT context, observed, expected, support, lift, ci_low FROM lift_edges WHERE candidate=$1 AND window_days=30 ORDER BY (ci_low * outcome_weight) DESC, ci_low DESC, lift DESC LIMIT 12")
         .bind(&id).fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({"context": r.get::<String,_>(0), "observed": r.get::<i64,_>(1), "expected": r.get::<f64,_>(2), "support": r.get::<i64,_>(3), "lift": r.get::<f64,_>(4), "ci_low": r.get::<f64,_>(5)})).collect();
     let out = json!({
         "software": base, "aliases": aliases, "relations": rels,
@@ -178,7 +192,7 @@ pub async fn get_stacks(State(state): State<AppState>, headers: HeaderMap) -> Ap
     let mut items = Vec::new();
     for r in rows {
         let slug: String = r.get(0);
-        let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM lift_edges WHERE context=$1").bind(&slug).fetch_one(&state.pool).await.unwrap_or(0);
+        let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM lift_edges WHERE context=$1 AND window_days=30").bind(&slug).fetch_one(&state.pool).await.unwrap_or(0);
         items.push(json!({"slug": slug, "name": r.get::<String,_>(1), "kind": r.get::<String,_>(2), "description": r.get::<String,_>(3), "definition": r.try_get::<Value,_>(4).unwrap_or_else(|_| json!({})), "lift_edges": n}));
     }
     json_etag(&headers, &json!({"items": items, "note": "stack archetypes from co-occurrence and explicit definitions"}), StatusCode::OK)
@@ -189,7 +203,7 @@ async fn context_detail(state: &AppState, headers: HeaderMap, slug: &str, expect
     let Some(row) = row else { return Err(AppError::new(StatusCode::NOT_FOUND, "not_found", format!("unknown context: {slug}"))); };
     let kind: String = row.get("kind");
     if kind != expected_kind { return Err(AppError::new(StatusCode::NOT_FOUND, "not_found", format!("{slug} is not a {expected_kind}"))); }
-    let edges = lift_edges_for(&state.pool, slug, 50).await?;
+    let edges = lift_edges_for(&state.pool, slug, 50, 30).await?;
     let out = json!({"context": {"slug": row.get::<String,_>("slug"), "name": row.get::<String,_>("name"), "kind": kind, "description": row.get::<String,_>("description"), "definition": row.try_get::<Value,_>("definition_json").unwrap_or_else(|_| json!({}))},
         "algorithm": "site-lift-v1", "k_min": state.k_min, "edges": edges,
         "note": "ranked by lower confidence bound of observed/expected adoption; raw counts are shown only as evidence"});
@@ -204,21 +218,24 @@ pub async fn get_task_detail(State(state): State<AppState>, headers: HeaderMap, 
     context_detail(&state, headers, &slug, "task").await
 }
 
-pub async fn get_trends(State(state): State<AppState>, headers: HeaderMap) -> AppResult<Response> {
+pub async fn get_trends(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<HashMap<String, String>>) -> AppResult<Response> {
+    let window = parse_window(q.get("window").or_else(|| q.get("window_days")))?;
+    let start = day_offset(window);
     let days = sqlx::query(
         "SELECT day, COUNT(DISTINCT software_id) AS tools, SUM(devices)::bigint AS device_tool_pairs, SUM(runs_bucket_sum)::bigint AS runs_bucket_sum
-         FROM usage_daily WHERE devices >= $1 GROUP BY day ORDER BY day DESC LIMIT 30"
-    ).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?;
+         FROM usage_daily WHERE devices >= $1 AND day >= $2 GROUP BY day ORDER BY day DESC LIMIT 365"
+    ).bind(state.k_min).bind(&start).fetch_all(&state.pool).await.map_err(db_err)?;
     let daily: Vec<Value> = days.iter().map(|r| json!({"day": r.get::<String,_>(0), "active_tools": r.get::<i64,_>(1), "device_tool_pairs": r.get::<i64,_>(2), "runs_bucket_sum": r.get::<i64,_>(3)})).collect();
     let rising = sqlx::query(
-        "SELECT context, candidate, observed, expected, support, lift, ci_low FROM lift_edges WHERE support >= $1 ORDER BY ci_low DESC, lift DESC LIMIT 25"
-    ).bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({
+        "SELECT context, candidate, observed, expected, support, lift, ci_low, outcome_weight, (ci_low * outcome_weight) AS score FROM lift_edges WHERE support >= $1 AND window_days=$2 ORDER BY (ci_low * outcome_weight) DESC, ci_low DESC, lift DESC LIMIT 25"
+    ).bind(state.k_min).bind(window).fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({
         "context": r.get::<String,_>(0), "candidate": r.get::<String,_>(1), "observed": r.get::<i64,_>(2), "expected": r.get::<f64,_>(3),
-        "support": r.get::<i64,_>(4), "lift": r.get::<f64,_>(5), "ci_low": r.get::<f64,_>(6)
+        "support": r.get::<i64,_>(4), "lift": r.get::<f64,_>(5), "ci_low": r.get::<f64,_>(6),
+        "outcome_weight": r.get::<f64,_>(7), "score": r.get::<f64,_>(8)
     })).collect::<Vec<_>>();
-    let mix = sqlx::query("SELECT c.cat AS category, COUNT(DISTINCT u.software_id) AS tools FROM usage_daily u JOIN software s ON s.id=u.software_id CROSS JOIN LATERAL jsonb_array_elements_text(s.categories) AS c(cat) WHERE u.devices >= $1 GROUP BY c.cat ORDER BY tools DESC LIMIT 12")
-        .bind(state.k_min).fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({"category": r.get::<String,_>(0), "tools": r.get::<i64,_>(1)})).collect::<Vec<_>>();
-    json_etag(&headers, &json!({"daily": daily, "rising": rising, "category_mix": mix, "k_min": state.k_min, "note": "daily cells suppressed below k_min; rising ranked by lift CI lower bound"}), StatusCode::OK)
+    let mix = sqlx::query("SELECT c.cat AS category, COUNT(DISTINCT u.software_id) AS tools FROM usage_daily u JOIN software s ON s.id=u.software_id CROSS JOIN LATERAL jsonb_array_elements_text(s.categories) AS c(cat) WHERE u.devices >= $1 AND u.day >= $2 GROUP BY c.cat ORDER BY tools DESC LIMIT 12")
+        .bind(state.k_min).bind(&start).fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({"category": r.get::<String,_>(0), "tools": r.get::<i64,_>(1)})).collect::<Vec<_>>();
+    json_etag(&headers, &json!({"window_days": window, "available_windows": [7,30,90,365], "daily": daily, "rising": rising, "category_mix": mix, "k_min": state.k_min, "note": "daily cells suppressed below k_min; rising ranked by ci_low * outcome_weight"}), StatusCode::OK)
 }
 
 pub async fn get_compare(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<HashMap<String, String>>) -> AppResult<Response> {
@@ -295,7 +312,7 @@ pub async fn get_export(State(state): State<AppState>, Query(q): Query<HashMap<S
         "day": r.get::<String,_>(0), "software_id": r.get::<String,_>(1), "devices": r.get::<i64,_>(2),
         "runs_bucket_sum": r.get::<i64,_>(3), "focus_bucket_sum": r.get::<i64,_>(4), "stack_count": r.get::<i64,_>(5)
     })).collect();
-    let lift: Vec<Value> = sqlx::query("SELECT context,candidate,observed,expected,support,lift,ci_low,algorithm FROM lift_edges ORDER BY context,ci_low DESC LIMIT 5000")
+    let lift: Vec<Value> = sqlx::query("SELECT context,candidate,observed,expected,support,lift,ci_low,algorithm,window_days,outcome_weight,outcome_lift FROM lift_edges ORDER BY context,window_days,ci_low DESC LIMIT 5000")
         .fetch_all(&state.pool).await.map_err(db_err)?.iter().map(|r| json!({
             "context": r.get::<String,_>(0), "candidate": r.get::<String,_>(1), "observed": r.get::<i64,_>(2), "expected": r.get::<f64,_>(3),
             "support": r.get::<i64,_>(4), "lift": r.get::<f64,_>(5), "ci_low": r.get::<f64,_>(6), "algorithm": r.get::<String,_>(7)

@@ -1,6 +1,6 @@
 [package]
 name = "recce-site"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 description = "Public software usage observatory and recce web frontend: Axum + Leptos SSR + PostgreSQL with explainable lift rankings"
 license = "AGPL-3.0-or-later"

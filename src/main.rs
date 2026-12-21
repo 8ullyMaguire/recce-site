@@ -22,6 +22,10 @@ async fn robots() -> impl IntoResponse {
     ([(header::CONTENT_TYPE, "text/plain; charset=utf-8")], "User-agent: *\nAllow: /\nDisallow: /admin\n")
 }
 
+async fn openapi_spec() -> impl IntoResponse {
+    ([(header::CONTENT_TYPE, "application/json; charset=utf-8"), (header::CACHE_CONTROL, "public, max-age=300")], include_str!("../assets/openapi.json"))
+}
+
 async fn favicon() -> impl IntoResponse {
     ([(header::CONTENT_TYPE, "image/svg+xml")], r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0c1117"/><path d="M16 42V22h10a8 8 0 0 1 0 16h-6v4zm6-10h4a2 2 0 0 0 0-4h-4zm14-10h10v6h-6v2h5v6h-5v8h-6z" fill="#63d2b4"/></svg>"##)
 }
@@ -49,6 +53,7 @@ fn app(state: AppState) -> Router {
         .route("/admin", get(pages::admin_page))
         .route("/static/style.css", get(stylesheet))
         .route("/robots.txt", get(robots))
+        .route("/openapi.json", get(openapi_spec))
         .route("/favicon.svg", get(favicon))
         .route("/v1/health", get(api::get_health))
         .route("/v1/status", get(api::get_status))

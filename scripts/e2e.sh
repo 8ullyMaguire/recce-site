@@ -25,6 +25,8 @@ grep -q '"status":"ok"' "$TMP/out" && ok "health status ok" || bad "health not o
 check_code "home page" GET / 200
 grep -q 'Rising by lift' "$TMP/out" && ok "home explains lift" || bad "home missing lift section"
 check_code "api docs" GET /api 200
+check_code "openapi schema" GET /openapi.json 200
+grep -q '"openapi": "3.1.0"' "$TMP/out" && ok "openapi 3.1 contract" || bad "openapi contract missing"
 check_code "privacy" GET /privacy 200
 check_code "catalog search" GET '/v1/software?q=ripgrep' 200
 python3 - "$TMP/out" <<'PY' && ok "catalog search returns items" || { echo "FAIL - catalog search"; FAIL=1; }
@@ -71,6 +73,17 @@ etag=$(curl -sSI "$BASE/v1/software" | awk -F': ' 'tolower($1)=="etag"{print $2}
 [ -n "$etag" ] && ok "etag present" || bad "etag missing"
 code=$(curl -sS -o /dev/null -w '%{http_code}' -H "If-None-Match: $etag" "$BASE/v1/software")
 [ "$code" = "304" ] && ok "etag 304" || bad "etag conditional returned $code"
+for w in 7 30 90 365; do
+  check_code "lift window $w" GET "/v1/lift?context=rust-dev&window=$w&limit=20" 200
+  python3 - "$TMP/out" "$w" <<'EOF2' && ok "window $w contract" || { echo "FAIL - window $w"; FAIL=1; }
+import json,sys
+d=json.load(open(sys.argv[1])); w=int(sys.argv[2])
+assert d["window_days"]==w and "score" in d["ordering"]
+assert all(e["window_days"]==w and "outcome_weight" in e and e["score"]<=e["ci_low"]*1.6001 for e in d["edges"])
+EOF2
+done
+check_code "invalid window rejected" GET '/v1/lift?context=rust-dev&window=8' 400
+check_code "trends window 7" GET '/v1/trends?window=7' 200
 check_code "lift rust-dev" GET '/v1/lift?context=rust-dev&limit=100' 200
 python3 - "$TMP/out" <<'PY' && ok "lift invariants (support, ordering, excess not popularity)" || { echo "FAIL - lift invariants"; FAIL=1; }
 import json,sys
@@ -137,8 +150,19 @@ d=json.load(open(sys.argv[1])); assert d["inventory_only"] and d["blocked"]>=1 a
 PY
   code=$(curl -sS -m 20 -o "$TMP/out" -w '%{http_code}' -X POST -H 'content-type: application/json' --data-binary '{"install_id":"e2e-pkg-'"$STAMP"'"}' "$BASE/v1/forget")
   [ "$code" = "200" ] && grep -q '"removed":true' "$TMP/out" && ok "pkgstats forget removes inventory" || bad "pkgstats forget: $code"
+  for i in $(seq 1 12); do
+    curl -sS -m 20 -o /dev/null -X POST -H 'content-type: application/json' --data-binary '{"protocol":1,"install_id":"e2e-fb-'"$STAMP"'","events":[{"software_id":"just","outcome":"shown","context":"rust-dev","position":1,"algorithm_version":"site-lift-v1"},{"software_id":"just","outcome":"accepted"}]}' "$BASE/v1/feedback"
+  done
   code=$(curl -sS -m 20 -o "$TMP/out" -w '%{http_code}' -X POST -H "authorization: Bearer $ADMIN" "$BASE/admin/rebuild")
   [ "$code" = "200" ] && ok "admin rebuild ($code)" || bad "admin rebuild: $code"
+  code=$(curl -sS -m 20 -o "$TMP/out" -w '%{http_code}' "$BASE/v1/lift?context=rust-dev&window=30&limit=100")
+  python3 - "$TMP/out" <<'EOF2' && ok "outcome-weighted ranking applies feedback" || { echo "FAIL - outcome weighting"; FAIL=1; }
+import json,sys
+d=json.load(open(sys.argv[1]))
+just=[e for e in d["edges"] if e["candidate"]=="just"]
+assert just and just[0]["outcome_weight"]>1.0, just
+assert abs(just[0]["score"] - just[0]["ci_low"]*just[0]["outcome_weight"]) < 1e-6
+EOF2
   code=$(curl -sS -m 20 -o "$TMP/out" -w '%{http_code}' -H "authorization: Bearer $ADMIN" "$BASE/admin/audit")
   [ "$code" = "200" ] && ok "admin audit ($code)" || bad "admin audit: $code"
 else
