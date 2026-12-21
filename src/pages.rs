@@ -25,11 +25,11 @@ fn shell(title: &str, description: &str, body: &str) -> String {
     doc.to_html()
 }
 
-fn nav(active: &str) -> String {
+pub(crate) fn nav(active: &str) -> String {
     let items = [
         ("/", "Overview", "home"), ("/software", "Software", "software"), ("/stacks", "Stacks", "stacks"),
         ("/trends", "Trends", "trends"), ("/compare", "Compare", "compare"), ("/tasks/search-text", "Tasks", "tasks"),
-        ("/sources", "Sources", "sources"), ("/api", "API", "api"), ("/privacy", "Privacy", "privacy"),
+        ("/sources", "Sources", "sources"), ("/suggestions", "Suggestions", "suggestions"), ("/api", "API", "api"), ("/privacy", "Privacy", "privacy"),
     ];
     let mut out = String::from("<header><nav class=\"nav\"><a class=\"brand\" href=\"/\">recce</a>");
     for (href, label, key) in items {
@@ -39,7 +39,7 @@ fn nav(active: &str) -> String {
     out
 }
 
-fn page(title: &str, active: &str, description: &str, main: &str) -> String {
+pub(crate) fn page(title: &str, active: &str, description: &str, main: &str) -> String {
     let body = format!(
         "{}<main>{}</main><footer>recce — local-first software usage observatory · lift, not popularity · k-anonymity k=20 · <a href=\"/api\">open API</a> · <a href=\"/privacy\">privacy</a> · no third-party analytics</footer>",
         nav(active), main
@@ -367,8 +367,11 @@ pub async fn api_docs(State(state): State<AppState>) -> Html<String> {
 <li><code>POST /v1/pkgstats</code> — inventory-only pkgstats compatibility; blocklist-aware; mirror ignored</li>
 <li><code>POST /v1/feedback</code> — shown/accepted/kept/dismissed aggregate outcomes only</li>
 <li><code>DELETE /v1/installations/:id</code> or <code>POST /v1/forget</code> — remove evidence and rebuild aggregates</li>
+<li><code>GET /v1/suggestions?software_id=&amp;status=</code> — public append-only catalog suggestion history</li>
+<li><code>POST /v1/suggestions</code> — source-backed metadata suggestions; objective provenance auto-verifies, subjective edits need community quorum</li>
+<li><code>POST /v1/suggestions/:id/endorse</code> — pseudonymous community endorsement toward quorum</li>
 </ul>
-<h2>Admin (Bearer token)</h2><ul><li><code>POST /admin/rebuild</code>, <code>POST /admin/seed-demo</code>, <code>POST /admin/catalog/import</code>, <code>POST /admin/blocklist</code>, <code>GET /admin/stats</code>, <code>GET /admin/audit</code></li></ul>
+<h2>Operations admin (Bearer token, non-editorial)</h2><p class="small muted">There is no editorial admin curation. Catalog metadata comes from automated package-registry imports and usage-derived relations; public suggestions live at <a href="/suggestions">/suggestions</a>. The token below is only for operations: rebuilds, abuse blocklists, backup/deploy and automated catalog snapshots.</p><ul><li><code>POST /admin/rebuild</code>, <code>POST /admin/seed-demo</code>, <code>POST /admin/catalog/import</code> (automated registry snapshots), <code>POST /admin/blocklist</code> (abuse/security patterns only), <code>GET /admin/stats</code>, <code>GET /admin/audit</code></li></ul>
 <h2>Examples</h2><pre>curl -s {base}/v1/health | jq
 curl -s "{base}/v1/lift?context=rust-dev&amp;limit=10" | jq
 curl -s "{base}/v1/software/ripgrep" | jq '.adoption, .peers[:3]'
@@ -386,7 +389,7 @@ pub async fn about() -> Html<String> {
 pub async fn privacy() -> Html<String> {
     let body = r#"<h1>Privacy</h1><p>recce is designed to estimate program use, not monitor activity. The local tool may record normalized program identity, approximate counts/durations, installed inventory and public catalog metadata. It does not store command arguments, environment variables, working directories, full command lines, window titles, screen contents, keystrokes, clipboard, file contents, browser history or network traffic.</p>
 <h2>Upload boundary</h2><p>Nothing is uploaded unless you run <code>recce cloud enable</code> and then <code>recce cloud push</code>. The exact body is printed by <code>recce cloud preview</code>: protocol, random installation id, consent version, catalog version, distro family, session type, window days, coarse bucket per tool and stack tool ids. There are no raw events, precise timestamps, paths, hostnames or usernames.</p>
-<h2>Site privacy</h2><ul><li>Minimum support k=20 distinct installations for published cells; smaller cells are suppressed.</li><li>Installation IDs are random and rotatable; optional tokens are stored hashed; deletion removes contributions and triggers aggregate rebuild.</li><li>No third-party analytics, no ads, no cross-site tracking, no JavaScript required for core pages.</li><li>IP addresses are visible to the server/reverse proxy for rate limiting and abuse prevention; do not upload if that risk is unacceptable.</li><li>Aggregate usage can still be sensitive in small populations. Demo data is synthetic and marked.</li></ul>
+<h2>Site privacy</h2><ul><li>Minimum support k=20 distinct installations for published cells; smaller cells are suppressed.</li><li>Installation IDs are random and rotatable; optional tokens are stored hashed; deletion removes contributions and triggers aggregate rebuild.</li><li>No editorial admin accounts. Public catalog suggestions are append-only; optional contributor pseudonyms are stored only as domain-separated one-way hashes, and source URLs/reasons are intentionally public.</li><li>No third-party analytics, no ads, no cross-site tracking, no JavaScript required for core pages.</li><li>IP addresses are visible to the server/reverse proxy for rate limiting and abuse prevention; do not upload if that risk is unacceptable.</li><li>Aggregate usage can still be sensitive in small populations. Demo data is synthetic and marked.</li></ul>
 <h2>Deletion</h2><p>Run <code>recce purge</code> locally or call <code>DELETE /v1/installations/:id</code> / <code>POST /v1/forget</code>. Audit entries record the deletion action without keeping raw evidence.</p>"#;
     Html(page("Privacy — recce", "privacy", "Privacy boundary, upload payload and k-anonymity policy.", body))
 }
@@ -403,12 +406,12 @@ pub async fn status_page(State(state): State<AppState>) -> AppResult<Html<String
 }
 
 pub async fn admin_page() -> Html<String> {
-    let body = r#"<h1>Maintainer admin</h1><p>Admin endpoints require <code>Authorization: Bearer $RECCE_ADMIN_TOKEN</code>; there is no public signup. Configure the token in the service environment before exposing admin routes.</p>
+    let body = r#"<h1>Operations admin (non-editorial)</h1><p>There is no editorial admin curation. Catalog metadata is automated from package registries and usage-derived relations; public source-backed suggestions live at <a href="/suggestions">/suggestions</a>, where objective facts auto-verify and subjective edits require community quorum. This token is only for operations and security: rebuilds, abuse blocklists, automated catalog snapshots and deployment.</p><p>Operations endpoints require <code>Authorization: Bearer $RECCE_ADMIN_TOKEN</code>; there is no public signup. Configure the token in the service environment before exposing admin routes.</p>
 <pre>curl -X POST $BASE/admin/rebuild -H "authorization: Bearer $RECCE_ADMIN_TOKEN"
 curl -X POST $BASE/admin/seed-demo -H "authorization: Bearer $RECCE_ADMIN_TOKEN"
 curl -X POST $BASE/admin/catalog/import -H "authorization: Bearer $RECCE_ADMIN_TOKEN" -H 'content-type: application/json' --data-binary @catalog.json
 curl -X POST $BASE/admin/blocklist -H "authorization: Bearer $RECCE_ADMIN_TOKEN" -H 'content-type: application/json' -d '{"patterns":["linux-firmware*"],"yaml":"packages:\n  - foo*"}'
 curl $BASE/admin/stats -H "authorization: Bearer $RECCE_ADMIN_TOKEN"</pre>
-<p class="small muted">Audit log records rebuilds, catalog imports, blocklist edits, ingest and deletions.</p>"#;
-    Html(page("Admin — recce", "api", "Maintainer admin API.", body))
+<p class="small muted">Audit log records rebuilds, automated catalog imports, blocklist edits, ingest, deletions and community suggestion decisions.</p>"#;
+    Html(page("Operations admin — recce", "api", "Non-editorial operations admin API.", body))
 }

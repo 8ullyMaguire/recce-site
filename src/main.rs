@@ -1,4 +1,5 @@
 mod api;
+mod curation;
 mod db;
 mod ingest;
 mod lift;
@@ -44,6 +45,7 @@ fn app(state: AppState) -> Router {
         .route("/about", get(pages::about))
         .route("/privacy", get(pages::privacy))
         .route("/status", get(pages::status_page))
+        .route("/suggestions", get(curation::suggestions_page).post(curation::post_suggestion_form))
         .route("/admin", get(pages::admin_page))
         .route("/static/style.css", get(stylesheet))
         .route("/robots.txt", get(robots))
@@ -65,6 +67,8 @@ fn app(state: AppState) -> Router {
         .route("/v1/feedback", post(ingest::post_feedback))
         .route("/v1/installations/{id}", delete(ingest::delete_installation_handler))
         .route("/v1/forget", post(ingest::post_forget))
+        .route("/v1/suggestions", get(curation::get_suggestions).post(curation::post_suggestion))
+        .route("/v1/suggestions/{id}/endorse", post(curation::endorse_suggestion))
         .route("/admin/rebuild", post(api::admin_rebuild))
         .route("/admin/seed-demo", post(api::admin_seed_demo))
         .route("/admin/catalog/import", post(api::admin_catalog_import))

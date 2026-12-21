@@ -25,7 +25,9 @@ Repository sibling: the local-first CLI/TUI is `/home/alvaro/code/rust/recce`.
 - `assets/catalog.json` — 197 catalog items, 69 curated relations (shared with the CLI).
 - `assets/style.css` — system-font, no-JS stylesheet with light/dark support.
 - `scripts/e2e.sh` — end-to-end HTTP test suite (requires a running instance; optional admin token).
-- `deploy/recce-site.service`, `deploy/recce.nginx`, `deploy/recce-site.env.example` — estate deployment (Postgres local socket, loopback app :8102, nginx :8101, cloudflared rule).
+- `scripts/registry_import.py` — automated upstream package-metadata importer (Arch/crates.io/PyPI) emitting catalog JSONL; no editorial prose.
+- `src/curation.rs` — public append-only catalog suggestions, provenance auto-verification and community quorum (no editorial admin).
+- `deploy/recce-site.service`, `deploy/recce.nginx`, `deploy/recce-site.env.example`, `deploy/recce-backup.{sh,service,timer}` — estate deployment and daily backup timer.
 - `.github/workflows/ci.yml` — tests, release build, check.
 
 ## Configuration
@@ -46,9 +48,23 @@ Secrets live only in the deployment env file (mode 0600). Never commit tokens.
 
 Public reads: `GET /v1/health`, `/v1/status`, `/v1/software`, `/v1/software/:slug`, `/v1/stacks`, `/v1/stacks/:slug`, `/v1/tasks/:slug`, `/v1/lift?context=`, `/v1/trends`, `/v1/compare?a=&b=`, `/v1/catalog?since=`, `/v1/export` (JSON), `/v1/export?format=csv`.
 Writes: `POST /v1/snapshots`, `POST /v1/pkgstats`, `POST /v1/feedback`, `DELETE /v1/installations/:id`, `POST /v1/forget`.
-Admin (Bearer): `POST /admin/rebuild`, `/admin/seed-demo`, `/admin/catalog/import`, `/admin/blocklist`; `GET /admin/stats`, `/admin/audit`.
+Public suggestions: `GET/POST /v1/suggestions`, `POST /v1/suggestions/:id/endorse`; HTML `/suggestions`.
+Operations-only admin (Bearer, non-editorial): `POST /admin/rebuild`, `/admin/seed-demo`, `/admin/catalog/import`, `/admin/blocklist`; `GET /admin/stats`, `/admin/audit`.
 
 Snapshot payloads are strict (`deny_unknown_fields`): protocol 1, install_id, consent_version 1, catalog_version, optional distro_family/session/window_days/snapshot_id/client_version, tools with id and buckets 0..6, and optional stack ids. One snapshot per installation per day; duplicates are idempotent. Unknown fields return 400. Cells below `k_min` are never stored in public aggregates.
+
+## Curation model: automated metadata + public suggestions (no editorial admin)
+
+There is no editorial admin curation workflow. Catalog breadth comes from:
+
+- **Automated registry metadata**: `scripts/registry_import.py --manager arch|crates|pypi <packages...>` emits JSONL catalog items from upstream package metadata (no hand-written prose); catalog snapshots are loaded as automated imports.
+- **Usage-derived relations**: `site-lift-v1` co-occurrence/lift edges computed from real submissions.
+- **Public source-backed suggestions**: `/suggestions` (HTML form, no JS/account required) and `GET/POST /v1/suggestions`, `POST /v1/suggestions/:id/endorse`. Suggestions are append-only and publicly visible with their source URL and reason. Objective fields with verifiable provenance (homepage from same host; package id backed by a trusted registry; summary from the software's own homepage host) apply automatically. Subjective edits (tags, categories, relations, unattributed summaries) require 3 distinct pseudonymous contributor endorsements; optional pseudonyms are stored only as domain-separated hashes.
+- **Operations-only `/admin` token**: rebuilds, demo seeding, automated catalog snapshot imports, abuse/security blocklists, stats and audit. No editorial override, no account system, no admin editing UI.
+
+## Backups
+
+`deploy/recce-backup.sh` + `deploy/recce-backup.service` + `deploy/recce-backup.timer` run a daily `pg_dump --format=custom`, validate the archive with `pg_restore --list`, keep 14 days in `/home/alvaro/services/recce-site/backups` (0700 dir, 0600 files). Install on thinkcentre with systemd and test restore on a scratch DB.
 
 ## Privacy model
 

@@ -32,6 +32,33 @@ import json,sys
 d=json.load(open(sys.argv[1]))
 assert d["total"] >= 1 and any(i["id"]=="ripgrep" for i in d["items"])
 PY
+# Collaborative, non-editorial catalog suggestions
+check_code "suggestions page" GET /suggestions 200
+check_code "suggestions list" GET /v1/suggestions 200
+SID=$(python3 - "$TMP/sid" "$STAMP" "$BASE" <<'PY'
+import json,sys,urllib.request
+tmp,stamp,base=sys.argv[1:4]
+tag="e2e-tag-"+stamp
+payload={"software_id":"ripgrep","field":"tag","value":tag,"source_url":"https://github.com/BurntSushi/ripgrep","reason":"e2e tag check","contributor_key":"proposer-"+stamp}
+req=urllib.request.Request(base+"/v1/suggestions",data=json.dumps(payload).encode(),headers={"content-type":"application/json"},method="POST")
+r=json.load(urllib.request.urlopen(req,timeout=20)); assert r["status"]=="pending" and not r["applied"], r
+open(tmp,"w").write(str(r["id"]))
+print(r["id"])
+PY
+) && ok "suggestion pending created" || bad "suggestion create"
+check_code "suggestion bad source rejected" POST /v1/suggestions 400 '{"software_id":"ripgrep","field":"tag","value":"e2e-bad","source_url":"http://example.com/x"}'
+for k in a b c; do
+  code=$(curl -sS -m 20 -o "$TMP/out" -w '%{http_code}' -X POST "$BASE/v1/suggestions/$SID/endorse" -H 'content-type: application/json' --data-binary '{"contributor_key":"endorser-'"$k"'-'"$STAMP"'"}')
+  [ "$code" = "200" ] || bad "endorsement $k: $code $(head -c 160 "$TMP/out")"
+done
+python3 - "$TMP/out" <<'PY' && ok "community quorum accepted suggestion" || { echo "FAIL - quorum acceptance"; FAIL=1; }
+import json,sys
+d=json.load(open(sys.argv[1])); assert d["accepted"] and d["endorsements"]>=3, d
+PY
+check_code "suggestion auto-verified homepage" POST /v1/suggestions 201 '{"software_id":"ripgrep","field":"homepage","value":"https://github.com/BurntSushi/ripgrep","source_url":"https://github.com/BurntSushi/ripgrep"}'
+grep -q '"applied":true' "$TMP/out" && ok "objective suggestion applied automatically" || bad "objective suggestion not auto-applied"
+check_code "software reflects accepted tag" GET /v1/software/ripgrep 200
+grep -q "e2e-tag-$STAMP" "$TMP/out" && ok "accepted tag visible on software" || bad "accepted tag missing"
 check_code "software detail" GET /v1/software/ripgrep 200
 python3 - "$TMP/out" <<'PY' && ok "software detail has adoption, series, peers" || { echo "FAIL - software detail shape"; FAIL=1; }
 import json,sys
