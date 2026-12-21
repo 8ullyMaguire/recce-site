@@ -1,0 +1,4344 @@
+{
+  "version": "builtin-2026-12-21",
+  "items": [
+    {
+      "id": "grep",
+      "name": "grep",
+      "categories": [
+        "search",
+        "text"
+      ],
+      "tags": [
+        "search",
+        "regex",
+        "cli"
+      ],
+      "summary": "Print lines matching a pattern",
+      "description": "Print lines matching a pattern",
+      "homepage": "https://github.com/search?q=grep",
+      "install_hint": "#grep",
+      "exec_name": "grep",
+      "package": "grep",
+      "fit_source": "native"
+    },
+    {
+      "id": "cat",
+      "name": "cat",
+      "categories": [
+        "text",
+        "file"
+      ],
+      "tags": [
+        "text",
+        "view",
+        "cli"
+      ],
+      "summary": "Concatenate and print files",
+      "description": "Concatenate and print files",
+      "homepage": "https://github.com/search?q=cat",
+      "install_hint": "#coreutils",
+      "exec_name": "cat",
+      "package": "coreutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "find",
+      "name": "find",
+      "categories": [
+        "file",
+        "search"
+      ],
+      "tags": [
+        "files",
+        "search",
+        "cli"
+      ],
+      "summary": "Find files in a directory hierarchy",
+      "description": "Find files in a directory hierarchy",
+      "homepage": "https://github.com/search?q=find",
+      "install_hint": "#findutils",
+      "exec_name": "find",
+      "package": "findutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "ls",
+      "name": "ls",
+      "categories": [
+        "file"
+      ],
+      "tags": [
+        "files",
+        "listing",
+        "cli"
+      ],
+      "summary": "List directory contents",
+      "description": "List directory contents",
+      "homepage": "https://github.com/search?q=ls",
+      "install_hint": "#coreutils",
+      "exec_name": "ls",
+      "package": "coreutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "sed",
+      "name": "sed",
+      "categories": [
+        "text"
+      ],
+      "tags": [
+        "stream",
+        "edit",
+        "cli"
+      ],
+      "summary": "Stream editor for filtering and transforming text",
+      "description": "Stream editor for filtering and transforming text",
+      "homepage": "https://github.com/search?q=sed",
+      "install_hint": "#sed",
+      "exec_name": "sed",
+      "package": "sed",
+      "fit_source": "native"
+    },
+    {
+      "id": "awk",
+      "name": "awk",
+      "categories": [
+        "text"
+      ],
+      "tags": [
+        "stream",
+        "process",
+        "cli"
+      ],
+      "summary": "Pattern scanning and processing language",
+      "description": "Pattern scanning and processing language",
+      "homepage": "https://github.com/search?q=awk",
+      "install_hint": "#gawk",
+      "exec_name": "awk",
+      "package": "gawk",
+      "fit_source": "native"
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "categories": [
+        "http",
+        "network"
+      ],
+      "tags": [
+        "http",
+        "download",
+        "cli"
+      ],
+      "summary": "Transfer data from or to a server",
+      "description": "Transfer data from or to a server",
+      "homepage": "https://github.com/search?q=curl",
+      "install_hint": "#curl",
+      "exec_name": "curl",
+      "package": "curl",
+      "fit_source": "native"
+    },
+    {
+      "id": "wget",
+      "name": "wget",
+      "categories": [
+        "http",
+        "network"
+      ],
+      "tags": [
+        "http",
+        "download",
+        "cli"
+      ],
+      "summary": "Retrieve files from the web",
+      "description": "Retrieve files from the web",
+      "homepage": "https://github.com/search?q=wget",
+      "install_hint": "#wget",
+      "exec_name": "wget",
+      "package": "wget",
+      "fit_source": "native"
+    },
+    {
+      "id": "ssh",
+      "name": "ssh",
+      "categories": [
+        "network",
+        "security"
+      ],
+      "tags": [
+        "ssh",
+        "remote",
+        "cli"
+      ],
+      "summary": "OpenSSH remote login client",
+      "description": "OpenSSH remote login client",
+      "homepage": "https://github.com/search?q=ssh",
+      "install_hint": "#openssh",
+      "exec_name": "ssh",
+      "package": "openssh",
+      "fit_source": "native"
+    },
+    {
+      "id": "git",
+      "name": "git",
+      "categories": [
+        "vcs",
+        "dev"
+      ],
+      "tags": [
+        "git",
+        "version-control",
+        "cli"
+      ],
+      "summary": "Distributed version control system",
+      "description": "Distributed version control system",
+      "homepage": "https://github.com/search?q=git",
+      "install_hint": "#git",
+      "exec_name": "git",
+      "package": "git",
+      "fit_source": "native"
+    },
+    {
+      "id": "vim",
+      "name": "vim",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "terminal",
+        "cli"
+      ],
+      "summary": "Vi IMproved text editor",
+      "description": "Vi IMproved text editor",
+      "homepage": "https://github.com/search?q=vim",
+      "install_hint": "#vim",
+      "exec_name": "vim",
+      "package": "vim",
+      "fit_source": "native"
+    },
+    {
+      "id": "nano",
+      "name": "nano",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "terminal",
+        "cli"
+      ],
+      "summary": "Small friendly text editor",
+      "description": "Small friendly text editor",
+      "homepage": "https://github.com/search?q=nano",
+      "install_hint": "#nano",
+      "exec_name": "nano",
+      "package": "nano",
+      "fit_source": "native"
+    },
+    {
+      "id": "tmux",
+      "name": "tmux",
+      "categories": [
+        "terminal",
+        "multiplexer"
+      ],
+      "tags": [
+        "terminal",
+        "session",
+        "cli"
+      ],
+      "summary": "Terminal multiplexer",
+      "description": "Terminal multiplexer",
+      "homepage": "https://github.com/search?q=tmux",
+      "install_hint": "#tmux",
+      "exec_name": "tmux",
+      "package": "tmux",
+      "fit_source": "native"
+    },
+    {
+      "id": "top",
+      "name": "top",
+      "categories": [
+        "system",
+        "monitor"
+      ],
+      "tags": [
+        "process",
+        "cpu",
+        "cli"
+      ],
+      "summary": "Display Linux processes",
+      "description": "Display Linux processes",
+      "homepage": "https://github.com/search?q=top",
+      "install_hint": "#procps-ng",
+      "exec_name": "top",
+      "package": "procps-ng",
+      "fit_source": "native"
+    },
+    {
+      "id": "ps",
+      "name": "ps",
+      "categories": [
+        "system",
+        "monitor"
+      ],
+      "tags": [
+        "process",
+        "cli"
+      ],
+      "summary": "Report process status",
+      "description": "Report process status",
+      "homepage": "https://github.com/search?q=ps",
+      "install_hint": "#procps-ng",
+      "exec_name": "ps",
+      "package": "procps-ng",
+      "fit_source": "native"
+    },
+    {
+      "id": "du",
+      "name": "du",
+      "categories": [
+        "file",
+        "system"
+      ],
+      "tags": [
+        "disk",
+        "usage",
+        "cli"
+      ],
+      "summary": "Estimate file space usage",
+      "description": "Estimate file space usage",
+      "homepage": "https://github.com/search?q=du",
+      "install_hint": "#coreutils",
+      "exec_name": "du",
+      "package": "coreutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "df",
+      "name": "df",
+      "categories": [
+        "file",
+        "system"
+      ],
+      "tags": [
+        "disk",
+        "usage",
+        "cli"
+      ],
+      "summary": "Report filesystem disk space usage",
+      "description": "Report filesystem disk space usage",
+      "homepage": "https://github.com/search?q=df",
+      "install_hint": "#coreutils",
+      "exec_name": "df",
+      "package": "coreutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "diff",
+      "name": "diff",
+      "categories": [
+        "text",
+        "vcs"
+      ],
+      "tags": [
+        "diff",
+        "compare",
+        "cli"
+      ],
+      "summary": "Compare files line by line",
+      "description": "Compare files line by line",
+      "homepage": "https://github.com/search?q=diff",
+      "install_hint": "#diffutils",
+      "exec_name": "diff",
+      "package": "diffutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "rsync",
+      "name": "rsync",
+      "categories": [
+        "file",
+        "sync"
+      ],
+      "tags": [
+        "sync",
+        "backup",
+        "cli"
+      ],
+      "summary": "Fast incremental file transfer",
+      "description": "Fast incremental file transfer",
+      "homepage": "https://github.com/search?q=rsync",
+      "install_hint": "#rsync",
+      "exec_name": "rsync",
+      "package": "rsync",
+      "fit_source": "native"
+    },
+    {
+      "id": "tar",
+      "name": "tar",
+      "categories": [
+        "archive",
+        "file"
+      ],
+      "tags": [
+        "archive",
+        "compress",
+        "cli"
+      ],
+      "summary": "Archive utility",
+      "description": "Archive utility",
+      "homepage": "https://github.com/search?q=tar",
+      "install_hint": "#tar",
+      "exec_name": "tar",
+      "package": "tar",
+      "fit_source": "native"
+    },
+    {
+      "id": "tail",
+      "name": "tail",
+      "categories": [
+        "text",
+        "log"
+      ],
+      "tags": [
+        "logs",
+        "follow",
+        "cli"
+      ],
+      "summary": "Output the last part of files",
+      "description": "Output the last part of files",
+      "homepage": "https://github.com/search?q=tail",
+      "install_hint": "#coreutils",
+      "exec_name": "tail",
+      "package": "coreutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "categories": [
+        "text"
+      ],
+      "tags": [
+        "sort",
+        "data",
+        "cli"
+      ],
+      "summary": "Sort lines of text files",
+      "description": "Sort lines of text files",
+      "homepage": "https://github.com/search?q=sort",
+      "install_hint": "#coreutils",
+      "exec_name": "sort",
+      "package": "coreutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "xargs",
+      "name": "xargs",
+      "categories": [
+        "text",
+        "shell"
+      ],
+      "tags": [
+        "shell",
+        "args",
+        "cli"
+      ],
+      "summary": "Build and execute command lines",
+      "description": "Build and execute command lines",
+      "homepage": "https://github.com/search?q=xargs",
+      "install_hint": "#findutils",
+      "exec_name": "xargs",
+      "package": "findutils",
+      "fit_source": "native"
+    },
+    {
+      "id": "make",
+      "name": "make",
+      "categories": [
+        "build",
+        "dev"
+      ],
+      "tags": [
+        "build",
+        "automation",
+        "cli"
+      ],
+      "summary": "Build tool",
+      "description": "Build tool",
+      "homepage": "https://github.com/search?q=make",
+      "install_hint": "#make",
+      "exec_name": "make",
+      "package": "make",
+      "fit_source": "native"
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "categories": [
+        "search",
+        "text"
+      ],
+      "tags": [
+        "search",
+        "regex",
+        "fast",
+        "cli"
+      ],
+      "summary": "Recursively search directories for a regex pattern",
+      "description": "Recursively search directories for a regex pattern",
+      "homepage": "https://github.com/search?q=ripgrep",
+      "install_hint": "#ripgrep",
+      "exec_name": "rg",
+      "package": "ripgrep",
+      "fit_source": "native"
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "categories": [
+        "file",
+        "search"
+      ],
+      "tags": [
+        "files",
+        "find",
+        "fast",
+        "cli"
+      ],
+      "summary": "Simple fast alternative to find",
+      "description": "Simple fast alternative to find",
+      "homepage": "https://github.com/search?q=fd",
+      "install_hint": "#fd",
+      "exec_name": "fd",
+      "package": "fd",
+      "fit_source": "native"
+    },
+    {
+      "id": "bat",
+      "name": "bat",
+      "categories": [
+        "text",
+        "file"
+      ],
+      "tags": [
+        "view",
+        "syntax",
+        "highlight",
+        "cli"
+      ],
+      "summary": "Cat clone with syntax highlighting and git integration",
+      "description": "Cat clone with syntax highlighting and git integration",
+      "homepage": "https://github.com/search?q=bat",
+      "install_hint": "#bat",
+      "exec_name": "bat",
+      "package": "bat",
+      "fit_source": "native"
+    },
+    {
+      "id": "eza",
+      "name": "eza",
+      "categories": [
+        "file"
+      ],
+      "tags": [
+        "ls",
+        "listing",
+        "modern",
+        "cli"
+      ],
+      "summary": "Modern replacement for ls with git and tree features",
+      "description": "Modern replacement for ls with git and tree features",
+      "homepage": "https://github.com/search?q=eza",
+      "install_hint": "#eza",
+      "exec_name": "eza",
+      "package": "eza",
+      "fit_source": "native"
+    },
+    {
+      "id": "dust",
+      "name": "dust",
+      "categories": [
+        "file",
+        "system"
+      ],
+      "tags": [
+        "disk",
+        "usage",
+        "tree",
+        "cli"
+      ],
+      "summary": "More intuitive version of du in Rust",
+      "description": "More intuitive version of du in Rust",
+      "homepage": "https://github.com/search?q=dust",
+      "install_hint": "#dust",
+      "exec_name": "dust",
+      "package": "dust",
+      "fit_source": "native"
+    },
+    {
+      "id": "duf",
+      "name": "duf",
+      "categories": [
+        "file",
+        "system"
+      ],
+      "tags": [
+        "disk",
+        "free",
+        "cli"
+      ],
+      "summary": "Disk usage/free utility with a friendly interface",
+      "description": "Disk usage/free utility with a friendly interface",
+      "homepage": "https://github.com/search?q=duf",
+      "install_hint": "#duf",
+      "exec_name": "duf",
+      "package": "duf",
+      "fit_source": "native"
+    },
+    {
+      "id": "htop",
+      "name": "htop",
+      "categories": [
+        "system",
+        "monitor"
+      ],
+      "tags": [
+        "process",
+        "monitor",
+        "cli"
+      ],
+      "summary": "Interactive process viewer",
+      "description": "Interactive process viewer",
+      "homepage": "https://github.com/search?q=htop",
+      "install_hint": "#htop",
+      "exec_name": "htop",
+      "package": "htop",
+      "fit_source": "native"
+    },
+    {
+      "id": "bottom",
+      "name": "bottom",
+      "categories": [
+        "system",
+        "monitor"
+      ],
+      "tags": [
+        "process",
+        "monitor",
+        "cpu",
+        "cli"
+      ],
+      "summary": "Cross-platform graphical process/system monitor",
+      "description": "Cross-platform graphical process/system monitor",
+      "homepage": "https://github.com/search?q=bottom",
+      "install_hint": "#bottom",
+      "exec_name": "btm",
+      "package": "bottom",
+      "fit_source": "native"
+    },
+    {
+      "id": "procs",
+      "name": "procs",
+      "categories": [
+        "system",
+        "monitor"
+      ],
+      "tags": [
+        "process",
+        "monitor",
+        "cli"
+      ],
+      "summary": "Modern replacement for ps written in Rust",
+      "description": "Modern replacement for ps written in Rust",
+      "homepage": "https://github.com/search?q=procs",
+      "install_hint": "#procs",
+      "exec_name": "procs",
+      "package": "procs",
+      "fit_source": "native"
+    },
+    {
+      "id": "sd",
+      "name": "sd",
+      "categories": [
+        "text"
+      ],
+      "tags": [
+        "replace",
+        "search",
+        "cli"
+      ],
+      "summary": "Intuitive find and replace CLI",
+      "description": "Intuitive find and replace CLI",
+      "homepage": "https://github.com/search?q=sd",
+      "install_hint": "#sd",
+      "exec_name": "sd",
+      "package": "sd",
+      "fit_source": "native"
+    },
+    {
+      "id": "ast-grep",
+      "name": "ast-grep",
+      "categories": [
+        "search",
+        "dev"
+      ],
+      "tags": [
+        "ast",
+        "code",
+        "search",
+        "cli"
+      ],
+      "summary": "Structural code search and rewrite tool",
+      "description": "Structural code search and rewrite tool",
+      "homepage": "https://github.com/search?q=ast-grep",
+      "install_hint": "#ast-grep",
+      "exec_name": "sg",
+      "package": "ast-grep",
+      "fit_source": "native"
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "categories": [
+        "json"
+      ],
+      "tags": [
+        "json",
+        "query",
+        "cli"
+      ],
+      "summary": "Command-line JSON processor",
+      "description": "Command-line JSON processor",
+      "homepage": "https://github.com/search?q=jq",
+      "install_hint": "#jq",
+      "exec_name": "jq",
+      "package": "jq",
+      "fit_source": "native"
+    },
+    {
+      "id": "yq",
+      "name": "yq",
+      "categories": [
+        "yaml",
+        "json"
+      ],
+      "tags": [
+        "yaml",
+        "json",
+        "query",
+        "cli"
+      ],
+      "summary": "Portable command-line YAML processor",
+      "description": "Portable command-line YAML processor",
+      "homepage": "https://github.com/search?q=yq",
+      "install_hint": "#yq",
+      "exec_name": "yq",
+      "package": "yq",
+      "fit_source": "native"
+    },
+    {
+      "id": "fx",
+      "name": "fx",
+      "categories": [
+        "json"
+      ],
+      "tags": [
+        "json",
+        "viewer",
+        "cli"
+      ],
+      "summary": "Terminal JSON viewer",
+      "description": "Terminal JSON viewer",
+      "homepage": "https://github.com/search?q=fx",
+      "install_hint": "#fx",
+      "exec_name": "fx",
+      "package": "fx",
+      "fit_source": "native"
+    },
+    {
+      "id": "glow",
+      "name": "glow",
+      "categories": [
+        "markdown",
+        "text"
+      ],
+      "tags": [
+        "markdown",
+        "render",
+        "cli"
+      ],
+      "summary": "Render markdown on the CLI",
+      "description": "Render markdown on the CLI",
+      "homepage": "https://github.com/search?q=glow",
+      "install_hint": "#glow",
+      "exec_name": "glow",
+      "package": "glow",
+      "fit_source": "native"
+    },
+    {
+      "id": "delta",
+      "name": "delta",
+      "categories": [
+        "diff",
+        "git"
+      ],
+      "tags": [
+        "diff",
+        "syntax",
+        "git",
+        "cli"
+      ],
+      "summary": "Syntax-highlighting pager for git/diff",
+      "description": "Syntax-highlighting pager for git/diff",
+      "homepage": "https://github.com/search?q=delta",
+      "install_hint": "#git-delta",
+      "exec_name": "delta",
+      "package": "git-delta",
+      "fit_source": "native"
+    },
+    {
+      "id": "lazygit",
+      "name": "lazygit",
+      "categories": [
+        "git",
+        "vcs"
+      ],
+      "tags": [
+        "git",
+        "tui",
+        "cli"
+      ],
+      "summary": "Simple terminal UI for git commands",
+      "description": "Simple terminal UI for git commands",
+      "homepage": "https://github.com/search?q=lazygit",
+      "install_hint": "#lazygit",
+      "exec_name": "lazygit",
+      "package": "lazygit",
+      "fit_source": "native"
+    },
+    {
+      "id": "gitui",
+      "name": "gitui",
+      "categories": [
+        "git",
+        "vcs"
+      ],
+      "tags": [
+        "git",
+        "tui",
+        "cli"
+      ],
+      "summary": "Blazing fast terminal UI for git",
+      "description": "Blazing fast terminal UI for git",
+      "homepage": "https://github.com/search?q=gitui",
+      "install_hint": "#gitui",
+      "exec_name": "gitui",
+      "package": "gitui",
+      "fit_source": "native"
+    },
+    {
+      "id": "jj",
+      "name": "jj",
+      "categories": [
+        "vcs",
+        "dev"
+      ],
+      "tags": [
+        "git",
+        "version-control",
+        "cli"
+      ],
+      "summary": "Git-compatible VCS that is both simple and powerful",
+      "description": "Git-compatible VCS that is both simple and powerful",
+      "homepage": "https://github.com/search?q=jj",
+      "install_hint": "#jujutsu",
+      "exec_name": "jj",
+      "package": "jujutsu",
+      "fit_source": "native"
+    },
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "categories": [
+        "search",
+        "terminal"
+      ],
+      "tags": [
+        "fuzzy",
+        "finder",
+        "cli"
+      ],
+      "summary": "Command-line fuzzy finder",
+      "description": "Command-line fuzzy finder",
+      "homepage": "https://github.com/search?q=fzf",
+      "install_hint": "#fzf",
+      "exec_name": "fzf",
+      "package": "fzf",
+      "fit_source": "native"
+    },
+    {
+      "id": "zoxide",
+      "name": "zoxide",
+      "categories": [
+        "shell",
+        "file"
+      ],
+      "tags": [
+        "cd",
+        "navigation",
+        "cli"
+      ],
+      "summary": "Smarter cd command",
+      "description": "Smarter cd command",
+      "homepage": "https://github.com/search?q=zoxide",
+      "install_hint": "#zoxide",
+      "exec_name": "zoxide",
+      "package": "zoxide",
+      "fit_source": "native"
+    },
+    {
+      "id": "atuin",
+      "name": "atuin",
+      "categories": [
+        "shell"
+      ],
+      "tags": [
+        "history",
+        "sync",
+        "cli"
+      ],
+      "summary": "Magical shell history with sync and search",
+      "description": "Magical shell history with sync and search",
+      "homepage": "https://github.com/search?q=atuin",
+      "install_hint": "#atuin",
+      "exec_name": "atuin",
+      "package": "atuin",
+      "fit_source": "native"
+    },
+    {
+      "id": "mcfly",
+      "name": "mcfly",
+      "categories": [
+        "shell"
+      ],
+      "tags": [
+        "history",
+        "search",
+        "cli"
+      ],
+      "summary": "Fly through shell history with a neural network",
+      "description": "Fly through shell history with a neural network",
+      "homepage": "https://github.com/search?q=mcfly",
+      "install_hint": "#mcfly",
+      "exec_name": "mcfly",
+      "package": "mcfly",
+      "fit_source": "native"
+    },
+    {
+      "id": "starship",
+      "name": "starship",
+      "categories": [
+        "shell",
+        "prompt"
+      ],
+      "tags": [
+        "prompt",
+        "shell",
+        "cli"
+      ],
+      "summary": "Cross-shell minimal fast prompt",
+      "description": "Cross-shell minimal fast prompt",
+      "homepage": "https://github.com/search?q=starship",
+      "install_hint": "#starship",
+      "exec_name": "starship",
+      "package": "starship",
+      "fit_source": "native"
+    },
+    {
+      "id": "just",
+      "name": "just",
+      "categories": [
+        "build",
+        "dev"
+      ],
+      "tags": [
+        "task",
+        "automation",
+        "cli"
+      ],
+      "summary": "Just a command runner",
+      "description": "Just a command runner",
+      "homepage": "https://github.com/search?q=just",
+      "install_hint": "#just",
+      "exec_name": "just",
+      "package": "just",
+      "fit_source": "native"
+    },
+    {
+      "id": "task",
+      "name": "task",
+      "categories": [
+        "build",
+        "dev"
+      ],
+      "tags": [
+        "task",
+        "automation",
+        "cli"
+      ],
+      "summary": "Task runner/build tool",
+      "description": "Task runner/build tool",
+      "homepage": "https://github.com/search?q=task",
+      "install_hint": "#task",
+      "exec_name": "task",
+      "package": "task",
+      "fit_source": "native"
+    },
+    {
+      "id": "entr",
+      "name": "entr",
+      "categories": [
+        "dev",
+        "automation"
+      ],
+      "tags": [
+        "watch",
+        "files",
+        "cli"
+      ],
+      "summary": "Run arbitrary commands when files change",
+      "description": "Run arbitrary commands when files change",
+      "homepage": "https://github.com/search?q=entr",
+      "install_hint": "#entr",
+      "exec_name": "entr",
+      "package": "entr",
+      "fit_source": "native"
+    },
+    {
+      "id": "watchexec",
+      "name": "watchexec",
+      "categories": [
+        "dev",
+        "automation"
+      ],
+      "tags": [
+        "watch",
+        "files",
+        "cli"
+      ],
+      "summary": "Execute commands when files change",
+      "description": "Execute commands when files change",
+      "homepage": "https://github.com/search?q=watchexec",
+      "install_hint": "#watchexec",
+      "exec_name": "watchexec",
+      "package": "watchexec",
+      "fit_source": "native"
+    },
+    {
+      "id": "hyperfine",
+      "name": "hyperfine",
+      "categories": [
+        "benchmark",
+        "dev"
+      ],
+      "tags": [
+        "benchmark",
+        "cli"
+      ],
+      "summary": "Command-line benchmarking tool",
+      "description": "Command-line benchmarking tool",
+      "homepage": "https://github.com/search?q=hyperfine",
+      "install_hint": "#hyperfine",
+      "exec_name": "hyperfine",
+      "package": "hyperfine",
+      "fit_source": "native"
+    },
+    {
+      "id": "tokei",
+      "name": "tokei",
+      "categories": [
+        "code",
+        "metrics"
+      ],
+      "tags": [
+        "loc",
+        "stats",
+        "cli"
+      ],
+      "summary": "Count code lines quickly",
+      "description": "Count code lines quickly",
+      "homepage": "https://github.com/search?q=tokei",
+      "install_hint": "#tokei",
+      "exec_name": "tokei",
+      "package": "tokei",
+      "fit_source": "native"
+    },
+    {
+      "id": "scc",
+      "name": "scc",
+      "categories": [
+        "code",
+        "metrics"
+      ],
+      "tags": [
+        "loc",
+        "stats",
+        "cli"
+      ],
+      "summary": "Very fast accurate code counter",
+      "description": "Very fast accurate code counter",
+      "homepage": "https://github.com/search?q=scc",
+      "install_hint": "#scc",
+      "exec_name": "scc",
+      "package": "scc",
+      "fit_source": "native"
+    },
+    {
+      "id": "gping",
+      "name": "gping",
+      "categories": [
+        "network",
+        "monitor"
+      ],
+      "tags": [
+        "ping",
+        "graph",
+        "cli"
+      ],
+      "summary": "Ping with a graph",
+      "description": "Ping with a graph",
+      "homepage": "https://github.com/search?q=gping",
+      "install_hint": "#gping",
+      "exec_name": "gping",
+      "package": "gping",
+      "fit_source": "native"
+    },
+    {
+      "id": "doggo",
+      "name": "doggo",
+      "categories": [
+        "network",
+        "dns"
+      ],
+      "tags": [
+        "dns",
+        "query",
+        "cli"
+      ],
+      "summary": "DNS client for humans",
+      "description": "DNS client for humans",
+      "homepage": "https://github.com/search?q=doggo",
+      "install_hint": "#doggo",
+      "exec_name": "doggo",
+      "package": "doggo",
+      "fit_source": "native"
+    },
+    {
+      "id": "httpie",
+      "name": "httpie",
+      "categories": [
+        "http",
+        "network"
+      ],
+      "tags": [
+        "http",
+        "api",
+        "cli"
+      ],
+      "summary": "User-friendly HTTP client",
+      "description": "User-friendly HTTP client",
+      "homepage": "https://github.com/search?q=httpie",
+      "install_hint": "#httpie",
+      "exec_name": "http",
+      "package": "httpie",
+      "fit_source": "native"
+    },
+    {
+      "id": "xh",
+      "name": "xh",
+      "categories": [
+        "http",
+        "network"
+      ],
+      "tags": [
+        "http",
+        "api",
+        "cli"
+      ],
+      "summary": "Friendly fast HTTP client",
+      "description": "Friendly fast HTTP client",
+      "homepage": "https://github.com/search?q=xh",
+      "install_hint": "#xh",
+      "exec_name": "xh",
+      "package": "xh",
+      "fit_source": "native"
+    },
+    {
+      "id": "mise",
+      "name": "mise",
+      "categories": [
+        "dev",
+        "shell"
+      ],
+      "tags": [
+        "version",
+        "env",
+        "tools",
+        "cli"
+      ],
+      "summary": "Polyglot tool version manager",
+      "description": "Polyglot tool version manager",
+      "homepage": "https://github.com/search?q=mise",
+      "install_hint": "#mise",
+      "exec_name": "mise",
+      "package": "mise",
+      "fit_source": "native"
+    },
+    {
+      "id": "direnv",
+      "name": "direnv",
+      "categories": [
+        "dev",
+        "shell"
+      ],
+      "tags": [
+        "env",
+        "automation",
+        "cli"
+      ],
+      "summary": "Load/unload environment variables by directory",
+      "description": "Load/unload environment variables by directory",
+      "homepage": "https://github.com/search?q=direnv",
+      "install_hint": "#direnv",
+      "exec_name": "direnv",
+      "package": "direnv",
+      "fit_source": "native"
+    },
+    {
+      "id": "tealdeer",
+      "name": "tealdeer",
+      "categories": [
+        "docs",
+        "cli"
+      ],
+      "tags": [
+        "tldr",
+        "help",
+        "cli"
+      ],
+      "summary": "Fast tldr client",
+      "description": "Fast tldr client",
+      "homepage": "https://github.com/search?q=tealdeer",
+      "install_hint": "#tealdeer",
+      "exec_name": "tldr",
+      "package": "tealdeer",
+      "fit_source": "native"
+    },
+    {
+      "id": "navi",
+      "name": "navi",
+      "categories": [
+        "docs",
+        "shell"
+      ],
+      "tags": [
+        "cheatsheet",
+        "cli"
+      ],
+      "summary": "Interactive cheatsheet tool",
+      "description": "Interactive cheatsheet tool",
+      "homepage": "https://github.com/search?q=navi",
+      "install_hint": "#navi",
+      "exec_name": "navi",
+      "package": "navi",
+      "fit_source": "native"
+    },
+    {
+      "id": "zellij",
+      "name": "zellij",
+      "categories": [
+        "terminal",
+        "multiplexer"
+      ],
+      "tags": [
+        "terminal",
+        "session",
+        "cli"
+      ],
+      "summary": "Terminal workspace with panes/layouts",
+      "description": "Terminal workspace with panes/layouts",
+      "homepage": "https://github.com/search?q=zellij",
+      "install_hint": "#zellij",
+      "exec_name": "zellij",
+      "package": "zellij",
+      "fit_source": "native"
+    },
+    {
+      "id": "lnav",
+      "name": "lnav",
+      "categories": [
+        "log",
+        "text"
+      ],
+      "tags": [
+        "logs",
+        "viewer",
+        "tui"
+      ],
+      "summary": "Log file navigator",
+      "description": "Log file navigator",
+      "homepage": "https://github.com/search?q=lnav",
+      "install_hint": "#lnav",
+      "exec_name": "lnav",
+      "package": "lnav",
+      "fit_source": "native"
+    },
+    {
+      "id": "difftastic",
+      "name": "difftastic",
+      "categories": [
+        "diff",
+        "dev"
+      ],
+      "tags": [
+        "diff",
+        "syntax",
+        "cli"
+      ],
+      "summary": "Structural diff that understands syntax",
+      "description": "Structural diff that understands syntax",
+      "homepage": "https://github.com/search?q=difftastic",
+      "install_hint": "#difftastic",
+      "exec_name": "difft",
+      "package": "difftastic",
+      "fit_source": "native"
+    },
+    {
+      "id": "yazi",
+      "name": "yazi",
+      "categories": [
+        "file",
+        "terminal"
+      ],
+      "tags": [
+        "file-manager",
+        "tui",
+        "cli"
+      ],
+      "summary": "Blazing fast terminal file manager",
+      "description": "Blazing fast terminal file manager",
+      "homepage": "https://github.com/search?q=yazi",
+      "install_hint": "#yazi",
+      "exec_name": "yazi",
+      "package": "yazi",
+      "fit_source": "native"
+    },
+    {
+      "id": "lf",
+      "name": "lf",
+      "categories": [
+        "file",
+        "terminal"
+      ],
+      "tags": [
+        "file-manager",
+        "tui",
+        "cli"
+      ],
+      "summary": "Terminal file manager",
+      "description": "Terminal file manager",
+      "homepage": "https://github.com/search?q=lf",
+      "install_hint": "#lf",
+      "exec_name": "lf",
+      "package": "lf",
+      "fit_source": "native"
+    },
+    {
+      "id": "ranger",
+      "name": "ranger",
+      "categories": [
+        "file",
+        "terminal"
+      ],
+      "tags": [
+        "file-manager",
+        "tui",
+        "cli"
+      ],
+      "summary": "Console file manager",
+      "description": "Console file manager",
+      "homepage": "https://github.com/search?q=ranger",
+      "install_hint": "#ranger",
+      "exec_name": "ranger",
+      "package": "ranger",
+      "fit_source": "native"
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "terminal",
+        "extensible"
+      ],
+      "summary": "Vim-fork focused on extensibility and usability",
+      "description": "Vim-fork focused on extensibility and usability",
+      "homepage": "https://github.com/search?q=Neovim",
+      "install_hint": "#neovim",
+      "exec_name": "nvim",
+      "package": "neovim",
+      "fit_source": "native"
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "terminal",
+        "modal"
+      ],
+      "summary": "Post-modern modal text editor",
+      "description": "Post-modern modal text editor",
+      "homepage": "https://github.com/search?q=Helix",
+      "install_hint": "#helix",
+      "exec_name": "hx",
+      "package": "helix",
+      "fit_source": "native"
+    },
+    {
+      "id": "micro",
+      "name": "micro",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "terminal",
+        "simple"
+      ],
+      "summary": "Modern intuitive terminal editor",
+      "description": "Modern intuitive terminal editor",
+      "homepage": "https://github.com/search?q=micro",
+      "install_hint": "#micro",
+      "exec_name": "micro",
+      "package": "micro",
+      "fit_source": "native"
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "categories": [
+        "editor",
+        "gui"
+      ],
+      "tags": [
+        "editor",
+        "gui",
+        "collab"
+      ],
+      "summary": "High-performance multiplayer code editor",
+      "description": "High-performance multiplayer code editor",
+      "homepage": "https://github.com/search?q=Zed",
+      "install_hint": "#zed",
+      "exec_name": "zed",
+      "package": "zed",
+      "fit_source": "native"
+    },
+    {
+      "id": "kakoune",
+      "name": "Kakoune",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "terminal",
+        "modal"
+      ],
+      "summary": "Code editor inspired by vim",
+      "description": "Code editor inspired by vim",
+      "homepage": "https://github.com/search?q=Kakoune",
+      "install_hint": "#kakoune",
+      "exec_name": "kak",
+      "package": "kakoune",
+      "fit_source": "native"
+    },
+    {
+      "id": "emacs",
+      "name": "Emacs",
+      "categories": [
+        "editor"
+      ],
+      "tags": [
+        "editor",
+        "extensible"
+      ],
+      "summary": "Extensible customizable text editor",
+      "description": "Extensible customizable text editor",
+      "homepage": "https://github.com/search?q=Emacs",
+      "install_hint": "#emacs",
+      "exec_name": "emacs",
+      "package": "emacs",
+      "fit_source": "native"
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "categories": [
+        "http",
+        "server"
+      ],
+      "tags": [
+        "web",
+        "proxy",
+        "tls"
+      ],
+      "summary": "Fast extensible multi-platform HTTP/1-2-3 web server",
+      "description": "Fast extensible multi-platform HTTP/1-2-3 web server",
+      "homepage": "https://github.com/search?q=Caddy",
+      "install_hint": "#caddy",
+      "exec_name": "caddy",
+      "package": "caddy",
+      "fit_source": "native"
+    },
+    {
+      "id": "nginx",
+      "name": "nginx",
+      "categories": [
+        "http",
+        "server"
+      ],
+      "tags": [
+        "web",
+        "proxy",
+        "reverse-proxy"
+      ],
+      "summary": "High performance HTTP/web reverse proxy server",
+      "description": "High performance HTTP/web reverse proxy server",
+      "homepage": "https://github.com/search?q=nginx",
+      "install_hint": "#nginx",
+      "exec_name": "nginx",
+      "package": "nginx",
+      "fit_source": "native"
+    },
+    {
+      "id": "traefik",
+      "name": "Traefik",
+      "categories": [
+        "http",
+        "server"
+      ],
+      "tags": [
+        "proxy",
+        "reverse-proxy",
+        "container"
+      ],
+      "summary": "Cloud native application proxy",
+      "description": "Cloud native application proxy",
+      "homepage": "https://github.com/search?q=Traefik",
+      "install_hint": "#traefik",
+      "exec_name": "traefik",
+      "package": "traefik",
+      "fit_source": "native"
+    },
+    {
+      "id": "hurl",
+      "name": "Hurl",
+      "categories": [
+        "http",
+        "test"
+      ],
+      "tags": [
+        "http",
+        "api",
+        "testing"
+      ],
+      "summary": "Run and test HTTP requests with plain text",
+      "description": "Run and test HTTP requests with plain text",
+      "homepage": "https://github.com/search?q=Hurl",
+      "install_hint": "#hurl",
+      "exec_name": "hurl",
+      "package": "hurl",
+      "fit_source": "native"
+    },
+    {
+      "id": "k6",
+      "name": "k6",
+      "categories": [
+        "test",
+        "http"
+      ],
+      "tags": [
+        "load-testing",
+        "api",
+        "cli"
+      ],
+      "summary": "Developer-centric load testing tool",
+      "description": "Developer-centric load testing tool",
+      "homepage": "https://github.com/search?q=k6",
+      "install_hint": "#k6",
+      "exec_name": "k6",
+      "package": "k6",
+      "fit_source": "native"
+    },
+    {
+      "id": "oha",
+      "name": "oha",
+      "categories": [
+        "http",
+        "test"
+      ],
+      "tags": [
+        "load-testing",
+        "http",
+        "cli"
+      ],
+      "summary": "HTTP load generator with TUI",
+      "description": "HTTP load generator with TUI",
+      "homepage": "https://github.com/search?q=oha",
+      "install_hint": "#oha",
+      "exec_name": "oha",
+      "package": "oha",
+      "fit_source": "native"
+    },
+    {
+      "id": "podman",
+      "name": "Podman",
+      "categories": [
+        "container"
+      ],
+      "tags": [
+        "containers",
+        "rootless",
+        "cli"
+      ],
+      "summary": " Daemonless container engine",
+      "description": " Daemonless container engine",
+      "homepage": "https://github.com/search?q=Podman",
+      "install_hint": "#podman",
+      "exec_name": "podman",
+      "package": "podman",
+      "fit_source": "native"
+    },
+    {
+      "id": "nerdctl",
+      "name": "nerdctl",
+      "categories": [
+        "container"
+      ],
+      "tags": [
+        "containers",
+        "cli",
+        "docker"
+      ],
+      "summary": "Docker-compatible CLI for containerd",
+      "description": "Docker-compatible CLI for containerd",
+      "homepage": "https://github.com/search?q=nerdctl",
+      "install_hint": "#nerdctl",
+      "exec_name": "nerdctl",
+      "package": "nerdctl",
+      "fit_source": "native"
+    },
+    {
+      "id": "lazydocker",
+      "name": "lazydocker",
+      "categories": [
+        "container",
+        "tui"
+      ],
+      "tags": [
+        "docker",
+        "tui",
+        "cli"
+      ],
+      "summary": "Simple terminal UI for docker and compose",
+      "description": "Simple terminal UI for docker and compose",
+      "homepage": "https://github.com/search?q=lazydocker",
+      "install_hint": "#lazydocker",
+      "exec_name": "lazydocker",
+      "package": "lazydocker",
+      "fit_source": "native"
+    },
+    {
+      "id": "k9s",
+      "name": "k9s",
+      "categories": [
+        "container",
+        "kubernetes"
+      ],
+      "tags": [
+        "kubernetes",
+        "tui",
+        "cli"
+      ],
+      "summary": "Terminal UI to interact with Kubernetes clusters",
+      "description": "Terminal UI to interact with Kubernetes clusters",
+      "homepage": "https://github.com/search?q=k9s",
+      "install_hint": "#k9s",
+      "exec_name": "k9s",
+      "package": "k9s",
+      "fit_source": "native"
+    },
+    {
+      "id": "dive",
+      "name": "dive",
+      "categories": [
+        "container"
+      ],
+      "tags": [
+        "docker",
+        "image",
+        "cli"
+      ],
+      "summary": "Tool for exploring container image layers",
+      "description": "Tool for exploring container image layers",
+      "homepage": "https://github.com/search?q=dive",
+      "install_hint": "#dive",
+      "exec_name": "dive",
+      "package": "dive",
+      "fit_source": "native"
+    },
+    {
+      "id": "distrobox",
+      "name": "distrobox",
+      "categories": [
+        "container",
+        "system"
+      ],
+      "tags": [
+        "containers",
+        "distro",
+        "cli"
+      ],
+      "summary": "Use any Linux distribution inside your terminal",
+      "description": "Use any Linux distribution inside your terminal",
+      "homepage": "https://github.com/search?q=distrobox",
+      "install_hint": "#distrobox",
+      "exec_name": "distrobox",
+      "package": "distrobox",
+      "fit_source": "native"
+    },
+    {
+      "id": "act",
+      "name": "act",
+      "categories": [
+        "ci",
+        "dev"
+      ],
+      "tags": [
+        "github",
+        "actions",
+        "cli"
+      ],
+      "summary": "Run GitHub Actions locally",
+      "description": "Run GitHub Actions locally",
+      "homepage": "https://github.com/search?q=act",
+      "install_hint": "#act",
+      "exec_name": "act",
+      "package": "act",
+      "fit_source": "native"
+    },
+    {
+      "id": "gh",
+      "name": "gh",
+      "categories": [
+        "git",
+        "dev"
+      ],
+      "tags": [
+        "github",
+        "cli",
+        "forge"
+      ],
+      "summary": "GitHub CLI",
+      "description": "GitHub CLI",
+      "homepage": "https://github.com/search?q=gh",
+      "install_hint": "#github-cli",
+      "exec_name": "gh",
+      "package": "github-cli",
+      "fit_source": "native"
+    },
+    {
+      "id": "glab",
+      "name": "glab",
+      "categories": [
+        "git",
+        "dev"
+      ],
+      "tags": [
+        "gitlab",
+        "cli",
+        "forge"
+      ],
+      "summary": "GitLab CLI",
+      "description": "GitLab CLI",
+      "homepage": "https://github.com/search?q=glab",
+      "install_hint": "#gitlab-cli",
+      "exec_name": "glab",
+      "package": "gitlab-cli",
+      "fit_source": "native"
+    },
+    {
+      "id": "meilisearch",
+      "name": "Meilisearch",
+      "categories": [
+        "search",
+        "server"
+      ],
+      "tags": [
+        "search",
+        "api",
+        "rust"
+      ],
+      "summary": "Lightning-fast search API",
+      "description": "Lightning-fast search API",
+      "homepage": "https://github.com/search?q=Meilisearch",
+      "install_hint": "#meilisearch",
+      "exec_name": "meilisearch",
+      "package": "meilisearch",
+      "fit_source": "native"
+    },
+    {
+      "id": "typesense",
+      "name": "Typesense",
+      "categories": [
+        "search",
+        "server"
+      ],
+      "tags": [
+        "search",
+        "api"
+      ],
+      "summary": "Fast typo-tolerant search engine",
+      "description": "Fast typo-tolerant search engine",
+      "homepage": "https://github.com/search?q=Typesense",
+      "install_hint": "#typesense",
+      "exec_name": "typesense",
+      "package": "typesense",
+      "fit_source": "native"
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "categories": [
+        "search",
+        "database"
+      ],
+      "tags": [
+        "vector",
+        "search",
+        "rust"
+      ],
+      "summary": "High-performance vector similarity search",
+      "description": "High-performance vector similarity search",
+      "homepage": "https://github.com/search?q=Qdrant",
+      "install_hint": "#qdrant",
+      "exec_name": "qdrant",
+      "package": "qdrant",
+      "fit_source": "native"
+    },
+    {
+      "id": "pgcli",
+      "name": "pgcli",
+      "categories": [
+        "database"
+      ],
+      "tags": [
+        "postgres",
+        "cli",
+        "tui"
+      ],
+      "summary": "Postgres CLI with autocomplete and syntax highlighting",
+      "description": "Postgres CLI with autocomplete and syntax highlighting",
+      "homepage": "https://github.com/search?q=pgcli",
+      "install_hint": "#pgcli",
+      "exec_name": "pgcli",
+      "package": "pgcli",
+      "fit_source": "native"
+    },
+    {
+      "id": "litecli",
+      "name": "litecli",
+      "categories": [
+        "database"
+      ],
+      "tags": [
+        "sqlite",
+        "cli",
+        "tui"
+      ],
+      "summary": "SQLite CLI with autocomplete and syntax highlighting",
+      "description": "SQLite CLI with autocomplete and syntax highlighting",
+      "homepage": "https://github.com/search?q=litecli",
+      "install_hint": "#litecli",
+      "exec_name": "litecli",
+      "package": "litecli",
+      "fit_source": "native"
+    },
+    {
+      "id": "sqlite-utils",
+      "name": "sqlite-utils",
+      "categories": [
+        "database"
+      ],
+      "tags": [
+        "sqlite",
+        "cli",
+        "data"
+      ],
+      "summary": "CLI tool and Python library for SQLite",
+      "description": "CLI tool and Python library for SQLite",
+      "homepage": "https://github.com/search?q=sqlite-utils",
+      "install_hint": "#sqlite-utils",
+      "exec_name": "sqlite-utils",
+      "package": "sqlite-utils",
+      "fit_source": "native"
+    },
+    {
+      "id": "harlequin",
+      "name": "Harlequin",
+      "categories": [
+        "database"
+      ],
+      "tags": [
+        "sql",
+        "cli",
+        "tui"
+      ],
+      "summary": "SQL IDE for the terminal",
+      "description": "SQL IDE for the terminal",
+      "homepage": "https://github.com/search?q=Harlequin",
+      "install_hint": "#harlequin",
+      "exec_name": "harlequin",
+      "package": "harlequin",
+      "fit_source": "native"
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "categories": [
+        "media",
+        "download"
+      ],
+      "tags": [
+        "video",
+        "youtube",
+        "cli"
+      ],
+      "summary": "Feature-rich command-line audio/video downloader",
+      "description": "Feature-rich command-line audio/video downloader",
+      "homepage": "https://github.com/search?q=yt-dlp",
+      "install_hint": "#yt-dlp",
+      "exec_name": "yt-dlp",
+      "package": "yt-dlp",
+      "fit_source": "native"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "categories": [
+        "media"
+      ],
+      "tags": [
+        "video",
+        "audio",
+        "convert"
+      ],
+      "summary": "Multimedia framework for conversion/streaming",
+      "description": "Multimedia framework for conversion/streaming",
+      "homepage": "https://github.com/search?q=FFmpeg",
+      "install_hint": "#ffmpeg",
+      "exec_name": "ffmpeg",
+      "package": "ffmpeg",
+      "fit_source": "native"
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "categories": [
+        "media",
+        "player"
+      ],
+      "tags": [
+        "video",
+        "player",
+        "cli"
+      ],
+      "summary": "Media player for the command line",
+      "description": "Media player for the command line",
+      "homepage": "https://github.com/search?q=mpv",
+      "install_hint": "#mpv",
+      "exec_name": "mpv",
+      "package": "mpv",
+      "fit_source": "native"
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "categories": [
+        "media",
+        "image"
+      ],
+      "tags": [
+        "image",
+        "convert",
+        "cli"
+      ],
+      "summary": "Create/edit/compose/convert images",
+      "description": "Create/edit/compose/convert images",
+      "homepage": "https://github.com/search?q=ImageMagick",
+      "install_hint": "#imagemagick",
+      "exec_name": "magick",
+      "package": "imagemagick",
+      "fit_source": "native"
+    },
+    {
+      "id": "oxipng",
+      "name": "oxipng",
+      "categories": [
+        "media",
+        "image"
+      ],
+      "tags": [
+        "png",
+        "optimize",
+        "cli"
+      ],
+      "summary": "Multithreaded lossless PNG compressor",
+      "description": "Multithreaded lossless PNG compressor",
+      "homepage": "https://github.com/search?q=oxipng",
+      "install_hint": "#oxipng",
+      "exec_name": "oxipng",
+      "package": "oxipng",
+      "fit_source": "native"
+    },
+    {
+      "id": "svgo",
+      "name": "SVGO",
+      "categories": [
+        "media",
+        "image"
+      ],
+      "tags": [
+        "svg",
+        "optimize",
+        "cli"
+      ],
+      "summary": "Tool for optimizing SVG files",
+      "description": "Tool for optimizing SVG files",
+      "homepage": "https://github.com/search?q=SVGO",
+      "install_hint": "#svgo",
+      "exec_name": "svgo",
+      "package": "svgo",
+      "fit_source": "native"
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "categories": [
+        "media",
+        "server"
+      ],
+      "tags": [
+        "media",
+        "streaming",
+        "server"
+      ],
+      "summary": "Free software media system",
+      "description": "Free software media system",
+      "homepage": "https://github.com/search?q=Jellyfin",
+      "install_hint": "#jellyfin",
+      "exec_name": "jellyfin",
+      "package": "jellyfin",
+      "fit_source": "native"
+    },
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "categories": [
+        "media",
+        "server"
+      ],
+      "tags": [
+        "music",
+        "streaming",
+        "server"
+      ],
+      "summary": "Modern music server and streamer",
+      "description": "Modern music server and streamer",
+      "homepage": "https://github.com/search?q=Navidrome",
+      "install_hint": "#navidrome",
+      "exec_name": "navidrome",
+      "package": "navidrome",
+      "fit_source": "native"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "categories": [
+        "media",
+        "server"
+      ],
+      "tags": [
+        "photos",
+        "backup",
+        "server"
+      ],
+      "summary": "High performance self-hosted photo/video backup",
+      "description": "High performance self-hosted photo/video backup",
+      "homepage": "https://github.com/search?q=Immich",
+      "install_hint": "#immich",
+      "exec_name": "immich",
+      "package": "immich",
+      "fit_source": "native"
+    },
+    {
+      "id": "photoprism",
+      "name": "PhotoPrism",
+      "categories": [
+        "media",
+        "server"
+      ],
+      "tags": [
+        "photos",
+        "ai",
+        "server"
+      ],
+      "summary": "AI-powered photos app for self-hosted web",
+      "description": "AI-powered photos app for self-hosted web",
+      "homepage": "https://github.com/search?q=PhotoPrism",
+      "install_hint": "#photoprism",
+      "exec_name": "photoprism",
+      "package": "photoprism",
+      "fit_source": "native"
+    },
+    {
+      "id": "stash",
+      "name": "Stash",
+      "categories": [
+        "media",
+        "server"
+      ],
+      "tags": [
+        "media",
+        "catalog",
+        "server"
+      ],
+      "summary": "Organizer for your personal media collection",
+      "description": "Organizer for your personal media collection",
+      "homepage": "https://github.com/search?q=Stash",
+      "install_hint": "#stash",
+      "exec_name": "stash",
+      "package": "stash",
+      "fit_source": "native"
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "categories": [
+        "sync",
+        "file"
+      ],
+      "tags": [
+        "sync",
+        "p2p",
+        "server"
+      ],
+      "summary": "Continuous file synchronization",
+      "description": "Continuous file synchronization",
+      "homepage": "https://github.com/search?q=Syncthing",
+      "install_hint": "#syncthing",
+      "exec_name": "syncthing",
+      "package": "syncthing",
+      "fit_source": "native"
+    },
+    {
+      "id": "rclone",
+      "name": "rclone",
+      "categories": [
+        "sync",
+        "file"
+      ],
+      "tags": [
+        "cloud",
+        "sync",
+        "cli"
+      ],
+      "summary": "Sync files to/from cloud storage",
+      "description": "Sync files to/from cloud storage",
+      "homepage": "https://github.com/search?q=rclone",
+      "install_hint": "#rclone",
+      "exec_name": "rclone",
+      "package": "rclone",
+      "fit_source": "native"
+    },
+    {
+      "id": "restic",
+      "name": "restic",
+      "categories": [
+        "backup",
+        "file"
+      ],
+      "tags": [
+        "backup",
+        "encryption",
+        "cli"
+      ],
+      "summary": "Fast secure backup program",
+      "description": "Fast secure backup program",
+      "homepage": "https://github.com/search?q=restic",
+      "install_hint": "#restic",
+      "exec_name": "restic",
+      "package": "restic",
+      "fit_source": "native"
+    },
+    {
+      "id": "borgbackup",
+      "name": "BorgBackup",
+      "categories": [
+        "backup",
+        "file"
+      ],
+      "tags": [
+        "backup",
+        "dedup",
+        "cli"
+      ],
+      "summary": "Deduplicating archiver with compression/encryption",
+      "description": "Deduplicating archiver with compression/encryption",
+      "homepage": "https://github.com/search?q=BorgBackup",
+      "install_hint": "#borgbackup",
+      "exec_name": "borg",
+      "package": "borgbackup",
+      "fit_source": "native"
+    },
+    {
+      "id": "kopia",
+      "name": "Kopia",
+      "categories": [
+        "backup",
+        "file"
+      ],
+      "tags": [
+        "backup",
+        "encryption",
+        "cli"
+      ],
+      "summary": "Fast secure backup tool",
+      "description": "Fast secure backup tool",
+      "homepage": "https://github.com/search?q=Kopia",
+      "install_hint": "#kopia",
+      "exec_name": "kopia",
+      "package": "kopia",
+      "fit_source": "native"
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "categories": [
+        "file",
+        "network"
+      ],
+      "tags": [
+        "file-transfer",
+        "local",
+        "lan"
+      ],
+      "summary": "Share files to nearby devices without internet",
+      "description": "Share files to nearby devices without internet",
+      "homepage": "https://github.com/search?q=LocalSend",
+      "install_hint": "#localsend",
+      "exec_name": "localsend",
+      "package": "localsend",
+      "fit_source": "native"
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "categories": [
+        "p2p",
+        "download"
+      ],
+      "tags": [
+        "torrent",
+        "client",
+        "gui"
+      ],
+      "summary": "BitTorrent client with a Qt interface",
+      "description": "BitTorrent client with a Qt interface",
+      "homepage": "https://github.com/search?q=qBittorrent",
+      "install_hint": "#qbittorrent",
+      "exec_name": "qbittorrent",
+      "package": "qbittorrent",
+      "fit_source": "native"
+    },
+    {
+      "id": "transmission",
+      "name": "Transmission",
+      "categories": [
+        "p2p",
+        "download"
+      ],
+      "tags": [
+        "torrent",
+        "client",
+        "cli"
+      ],
+      "summary": "Fast easy BitTorrent client",
+      "description": "Fast easy BitTorrent client",
+      "homepage": "https://github.com/search?q=Transmission",
+      "install_hint": "#transmission-cli",
+      "exec_name": "transmission-cli",
+      "package": "transmission-cli",
+      "fit_source": "native"
+    },
+    {
+      "id": "nicotine-plus",
+      "name": "Nicotine+",
+      "categories": [
+        "p2p",
+        "download"
+      ],
+      "tags": [
+        "soulseek",
+        "p2p",
+        "gui"
+      ],
+      "summary": "Soulseek client",
+      "description": "Soulseek client",
+      "homepage": "https://github.com/search?q=Nicotine+",
+      "install_hint": "#nicotine-plus",
+      "exec_name": "nicotine",
+      "package": "nicotine-plus",
+      "fit_source": "native"
+    },
+    {
+      "id": "aria2",
+      "name": "aria2",
+      "categories": [
+        "download",
+        "network"
+      ],
+      "tags": [
+        "download",
+        "cli",
+        "http"
+      ],
+      "summary": "Lightweight multi-protocol download utility",
+      "description": "Lightweight multi-protocol download utility",
+      "homepage": "https://github.com/search?q=aria2",
+      "install_hint": "#aria2",
+      "exec_name": "aria2c",
+      "package": "aria2",
+      "fit_source": "native"
+    },
+    {
+      "id": "memos",
+      "name": "Memos",
+      "categories": [
+        "notes",
+        "server"
+      ],
+      "tags": [
+        "notes",
+        "self-hosted",
+        "server"
+      ],
+      "summary": "Lightweight self-hosted note-taking service",
+      "description": "Lightweight self-hosted note-taking service",
+      "homepage": "https://github.com/search?q=Memos",
+      "install_hint": "#memos",
+      "exec_name": "memos",
+      "package": "memos",
+      "fit_source": "native"
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "categories": [
+        "notes",
+        "knowledge"
+      ],
+      "tags": [
+        "notes",
+        "outline",
+        "local-first"
+      ],
+      "summary": "Privacy-first open-source knowledge base",
+      "description": "Privacy-first open-source knowledge base",
+      "homepage": "https://github.com/search?q=Logseq",
+      "install_hint": "#logseq",
+      "exec_name": "logseq",
+      "package": "logseq",
+      "fit_source": "native"
+    },
+    {
+      "id": "joplin",
+      "name": "Joplin",
+      "categories": [
+        "notes",
+        "knowledge"
+      ],
+      "tags": [
+        "notes",
+        "sync",
+        "markdown"
+      ],
+      "summary": "Privacy-focused note taking app",
+      "description": "Privacy-focused note taking app",
+      "homepage": "https://github.com/search?q=Joplin",
+      "install_hint": "#joplin",
+      "exec_name": "joplin",
+      "package": "joplin",
+      "fit_source": "native"
+    },
+    {
+      "id": "trilium",
+      "name": "TriliumNext",
+      "categories": [
+        "notes",
+        "knowledge"
+      ],
+      "tags": [
+        "notes",
+        "hierarchy",
+        "knowledge"
+      ],
+      "summary": "Hierarchical note taking application",
+      "description": "Hierarchical note taking application",
+      "homepage": "https://github.com/search?q=TriliumNext",
+      "install_hint": "#trilium-next",
+      "exec_name": "trilium",
+      "package": "trilium-next",
+      "fit_source": "native"
+    },
+    {
+      "id": "wallabag",
+      "name": "wallabag",
+      "categories": [
+        "read-later",
+        "archive"
+      ],
+      "tags": [
+        "read-later",
+        "bookmarks",
+        "server"
+      ],
+      "summary": "Self-hosted read-it-later service",
+      "description": "Self-hosted read-it-later service",
+      "homepage": "https://github.com/search?q=wallabag",
+      "install_hint": "#wallabag",
+      "exec_name": "wallabag",
+      "package": "wallabag",
+      "fit_source": "native"
+    },
+    {
+      "id": "archivebox",
+      "name": "ArchiveBox",
+      "categories": [
+        "archive",
+        "bookmarks"
+      ],
+      "tags": [
+        "archive",
+        "web",
+        "self-hosted"
+      ],
+      "summary": "Self-hosted web archiving",
+      "description": "Self-hosted web archiving",
+      "homepage": "https://github.com/search?q=ArchiveBox",
+      "install_hint": "#archivebox",
+      "exec_name": "archivebox",
+      "package": "archivebox",
+      "fit_source": "native"
+    },
+    {
+      "id": "karakeep",
+      "name": "Karakeep",
+      "categories": [
+        "bookmarks",
+        "archive"
+      ],
+      "tags": [
+        "bookmarks",
+        "ai",
+        "tagging"
+      ],
+      "summary": "Self-hostable bookmark-everything app",
+      "description": "Self-hostable bookmark-everything app",
+      "homepage": "https://github.com/search?q=Karakeep",
+      "install_hint": "#karakeep",
+      "exec_name": "karakeep",
+      "package": "karakeep",
+      "fit_source": "native"
+    },
+    {
+      "id": "linkwarden",
+      "name": "Linkwarden",
+      "categories": [
+        "bookmarks",
+        "archive"
+      ],
+      "tags": [
+        "bookmarks",
+        "preserve",
+        "collab"
+      ],
+      "summary": "Collaborative bookmark manager",
+      "description": "Collaborative bookmark manager",
+      "homepage": "https://github.com/search?q=Linkwarden",
+      "install_hint": "#linkwarden",
+      "exec_name": "linkwarden",
+      "package": "linkwarden",
+      "fit_source": "native"
+    },
+    {
+      "id": "freshrss",
+      "name": "FreshRSS",
+      "categories": [
+        "rss",
+        "feeds"
+      ],
+      "tags": [
+        "rss",
+        "reader",
+        "server"
+      ],
+      "summary": "Self-hostable news aggregator",
+      "description": "Self-hostable news aggregator",
+      "homepage": "https://github.com/search?q=FreshRSS",
+      "install_hint": "#freshrss",
+      "exec_name": "freshrss",
+      "package": "freshrss",
+      "fit_source": "native"
+    },
+    {
+      "id": "miniflux",
+      "name": "Miniflux",
+      "categories": [
+        "rss",
+        "feeds"
+      ],
+      "tags": [
+        "rss",
+        "reader",
+        "minimal"
+      ],
+      "summary": "Minimalist opinionated feed reader",
+      "description": "Minimalist opinionated feed reader",
+      "homepage": "https://github.com/search?q=Miniflux",
+      "install_hint": "#miniflux",
+      "exec_name": "miniflux",
+      "package": "miniflux",
+      "fit_source": "native"
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "categories": [
+        "security",
+        "server"
+      ],
+      "tags": [
+        "passwords",
+        "rust",
+        "self-hosted"
+      ],
+      "summary": "Rust Bitwarden-compatible server",
+      "description": "Rust Bitwarden-compatible server",
+      "homepage": "https://github.com/search?q=Vaultwarden",
+      "install_hint": "#vaultwarden",
+      "exec_name": "vaultwarden",
+      "package": "vaultwarden",
+      "fit_source": "native"
+    },
+    {
+      "id": "authelia",
+      "name": "Authelia",
+      "categories": [
+        "security",
+        "server"
+      ],
+      "tags": [
+        "sso",
+        "oidc",
+        "2fa"
+      ],
+      "summary": "SSO and multi-factor portal",
+      "description": "SSO and multi-factor portal",
+      "homepage": "https://github.com/search?q=Authelia",
+      "install_hint": "#authelia",
+      "exec_name": "authelia",
+      "package": "authelia",
+      "fit_source": "native"
+    },
+    {
+      "id": "headscale",
+      "name": "Headscale",
+      "categories": [
+        "network",
+        "server"
+      ],
+      "tags": [
+        "vpn",
+        "tailscale",
+        "self-hosted"
+      ],
+      "summary": "Self-hosted Tailscale control server",
+      "description": "Self-hosted Tailscale control server",
+      "homepage": "https://github.com/search?q=Headscale",
+      "install_hint": "#headscale",
+      "exec_name": "headscale",
+      "package": "headscale",
+      "fit_source": "native"
+    },
+    {
+      "id": "ntfy",
+      "name": "ntfy",
+      "categories": [
+        "notification",
+        "server"
+      ],
+      "tags": [
+        "push",
+        "notifications",
+        "self-hosted"
+      ],
+      "summary": "Send push notifications via HTTP",
+      "description": "Send push notifications via HTTP",
+      "homepage": "https://github.com/search?q=ntfy",
+      "install_hint": "#ntfy",
+      "exec_name": "ntfy",
+      "package": "ntfy",
+      "fit_source": "native"
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "categories": [
+        "monitor",
+        "server"
+      ],
+      "tags": [
+        "uptime",
+        "monitoring",
+        "self-hosted"
+      ],
+      "summary": "Self-hosted monitoring tool",
+      "description": "Self-hosted monitoring tool",
+      "homepage": "https://github.com/search?q=Uptime Kuma",
+      "install_hint": "#uptime-kuma",
+      "exec_name": "uptime-kuma",
+      "package": "uptime-kuma",
+      "fit_source": "native"
+    },
+    {
+      "id": "forgejo",
+      "name": "Forgejo",
+      "categories": [
+        "forge",
+        "dev"
+      ],
+      "tags": [
+        "git",
+        "forge",
+        "self-hosted"
+      ],
+      "summary": "Self-hosted lightweight software forge",
+      "description": "Self-hosted lightweight software forge",
+      "homepage": "https://github.com/search?q=Forgejo",
+      "install_hint": "#forgejo",
+      "exec_name": "forgejo",
+      "package": "forgejo",
+      "fit_source": "native"
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "categories": [
+        "forge",
+        "dev"
+      ],
+      "tags": [
+        "git",
+        "forge",
+        "self-hosted"
+      ],
+      "summary": "Painless self-hosted all-in-one software development service",
+      "description": "Painless self-hosted all-in-one software development service",
+      "homepage": "https://github.com/search?q=Gitea",
+      "install_hint": "#gitea",
+      "exec_name": "gitea",
+      "package": "gitea",
+      "fit_source": "native"
+    },
+    {
+      "id": "pihole",
+      "name": "Pi-hole",
+      "categories": [
+        "network",
+        "server"
+      ],
+      "tags": [
+        "dns",
+        "adblock",
+        "self-hosted"
+      ],
+      "summary": "Network-wide ad blocking via DNS",
+      "description": "Network-wide ad blocking via DNS",
+      "homepage": "https://github.com/search?q=Pi-hole",
+      "install_hint": "#pi-hole",
+      "exec_name": "pihole",
+      "package": "pi-hole",
+      "fit_source": "native"
+    },
+    {
+      "id": "adguardhome",
+      "name": "AdGuard Home",
+      "categories": [
+        "network",
+        "server"
+      ],
+      "tags": [
+        "dns",
+        "adblock",
+        "self-hosted"
+      ],
+      "summary": "Network-wide DNS ad blocker",
+      "description": "Network-wide DNS ad blocker",
+      "homepage": "https://github.com/search?q=AdGuard Home",
+      "install_hint": "#adguardhome",
+      "exec_name": "AdGuardHome",
+      "package": "adguardhome",
+      "fit_source": "native"
+    },
+    {
+      "id": "cargo-nextest",
+      "name": "cargo-nextest",
+      "categories": [
+        "rust",
+        "test"
+      ],
+      "tags": [
+        "rust",
+        "testing",
+        "cli"
+      ],
+      "summary": "Next-generation test runner for Rust",
+      "description": "Next-generation test runner for Rust",
+      "homepage": "https://github.com/search?q=cargo-nextest",
+      "install_hint": "#cargo-nextest",
+      "exec_name": "cargo-nextest",
+      "package": "cargo-nextest",
+      "fit_source": "native"
+    },
+    {
+      "id": "cargo-watch",
+      "name": "cargo-watch",
+      "categories": [
+        "rust",
+        "dev"
+      ],
+      "tags": [
+        "rust",
+        "watch",
+        "cli"
+      ],
+      "summary": "Watch files and run cargo commands",
+      "description": "Watch files and run cargo commands",
+      "homepage": "https://github.com/search?q=cargo-watch",
+      "install_hint": "#cargo-watch",
+      "exec_name": "cargo-watch",
+      "package": "cargo-watch",
+      "fit_source": "native"
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon",
+      "categories": [
+        "rust",
+        "dev"
+      ],
+      "tags": [
+        "rust",
+        "watch",
+        "tui"
+      ],
+      "summary": "Background code checker",
+      "description": "Background code checker",
+      "homepage": "https://github.com/search?q=Bacon",
+      "install_hint": "#bacon",
+      "exec_name": "bacon",
+      "package": "bacon",
+      "fit_source": "native"
+    },
+    {
+      "id": "cargo-audit",
+      "name": "cargo-audit",
+      "categories": [
+        "rust",
+        "security"
+      ],
+      "tags": [
+        "dependencies",
+        "security",
+        "cli"
+      ],
+      "summary": "Audit Cargo.lock for known vulnerabilities",
+      "description": "Audit Cargo.lock for known vulnerabilities",
+      "homepage": "https://github.com/search?q=cargo-audit",
+      "install_hint": "#cargo-audit",
+      "exec_name": "cargo-audit",
+      "package": "cargo-audit",
+      "fit_source": "native"
+    },
+    {
+      "id": "cargo-deny",
+      "name": "cargo-deny",
+      "categories": [
+        "rust",
+        "security"
+      ],
+      "tags": [
+        "dependencies",
+        "policy",
+        "cli"
+      ],
+      "summary": "Cargo plugin for linting dependencies",
+      "description": "Cargo plugin for linting dependencies",
+      "homepage": "https://github.com/search?q=cargo-deny",
+      "install_hint": "#cargo-deny",
+      "exec_name": "cargo-deny",
+      "package": "cargo-deny",
+      "fit_source": "native"
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "categories": [
+        "python",
+        "dev"
+      ],
+      "tags": [
+        "python",
+        "packaging",
+        "cli",
+        "r"
+      ],
+      "summary": "Ultra-fast Python package and project manager",
+      "description": "Ultra-fast Python package and project manager",
+      "homepage": "https://github.com/search?q=uv",
+      "install_hint": "#uv",
+      "exec_name": "uv",
+      "package": "uv",
+      "fit_source": "native"
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "categories": [
+        "python",
+        "dev"
+      ],
+      "tags": [
+        "python",
+        "lint",
+        "format"
+      ],
+      "summary": "Extremely fast Python linter and formatter",
+      "description": "Extremely fast Python linter and formatter",
+      "homepage": "https://github.com/search?q=Ruff",
+      "install_hint": "#ruff",
+      "exec_name": "ruff",
+      "package": "ruff",
+      "fit_source": "native"
+    },
+    {
+      "id": "mypy",
+      "name": "mypy",
+      "categories": [
+        "python",
+        "dev"
+      ],
+      "tags": [
+        "python",
+        "types",
+        "cli"
+      ],
+      "summary": "Static type checker for Python",
+      "description": "Static type checker for Python",
+      "homepage": "https://github.com/search?q=mypy",
+      "install_hint": "#mypy",
+      "exec_name": "mypy",
+      "package": "mypy",
+      "fit_source": "native"
+    },
+    {
+      "id": "poetry",
+      "name": "Poetry",
+      "categories": [
+        "python",
+        "dev"
+      ],
+      "tags": [
+        "python",
+        "packaging",
+        "cli"
+      ],
+      "summary": "Python dependency management and packaging",
+      "description": "Python dependency management and packaging",
+      "homepage": "https://github.com/search?q=Poetry",
+      "install_hint": "#python-poetry",
+      "exec_name": "poetry",
+      "package": "python-poetry",
+      "fit_source": "native"
+    },
+    {
+      "id": "pnpm",
+      "name": "pnpm",
+      "categories": [
+        "node",
+        "dev"
+      ],
+      "tags": [
+        "javascript",
+        "packages",
+        "cli"
+      ],
+      "summary": "Fast disk-space efficient package manager",
+      "description": "Fast disk-space efficient package manager",
+      "homepage": "https://github.com/search?q=pnpm",
+      "install_hint": "#pnpm",
+      "exec_name": "pnpm",
+      "package": "pnpm",
+      "fit_source": "native"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "categories": [
+        "node",
+        "dev"
+      ],
+      "tags": [
+        "javascript",
+        "runtime",
+        "cli"
+      ],
+      "summary": "Fast JavaScript runtime and package manager",
+      "description": "Fast JavaScript runtime and package manager",
+      "homepage": "https://github.com/search?q=Bun",
+      "install_hint": "#bun",
+      "exec_name": "bun",
+      "package": "bun",
+      "fit_source": "native"
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "categories": [
+        "node",
+        "dev"
+      ],
+      "tags": [
+        "javascript",
+        "runtime",
+        "cli"
+      ],
+      "summary": "Modern runtime for JavaScript/TypeScript",
+      "description": "Modern runtime for JavaScript/TypeScript",
+      "homepage": "https://github.com/search?q=Deno",
+      "install_hint": "#deno",
+      "exec_name": "deno",
+      "package": "deno",
+      "fit_source": "native"
+    },
+    {
+      "id": "biome",
+      "name": "Biome",
+      "categories": [
+        "node",
+        "dev"
+      ],
+      "tags": [
+        "javascript",
+        "lint",
+        "format"
+      ],
+      "summary": "Toolchain for web projects",
+      "description": "Toolchain for web projects",
+      "homepage": "https://github.com/search?q=Biome",
+      "install_hint": "#biome",
+      "exec_name": "biome",
+      "package": "biome",
+      "fit_source": "native"
+    },
+    {
+      "id": "oxlint",
+      "name": "Oxlint",
+      "categories": [
+        "node",
+        "dev"
+      ],
+      "tags": [
+        "javascript",
+        "lint",
+        "cli"
+      ],
+      "summary": "Fast JavaScript linter",
+      "description": "Fast JavaScript linter",
+      "homepage": "https://github.com/search?q=Oxlint",
+      "install_hint": "#oxlint",
+      "exec_name": "oxlint",
+      "package": "oxlint",
+      "fit_source": "native"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "categories": [
+        "ai",
+        "local"
+      ],
+      "tags": [
+        "llm",
+        "local",
+        "cli"
+      ],
+      "summary": "Run local large language models",
+      "description": "Run local large language models",
+      "homepage": "https://github.com/search?q=Ollama",
+      "install_hint": "#ollama",
+      "exec_name": "ollama",
+      "package": "ollama",
+      "fit_source": "native"
+    },
+    {
+      "id": "llama.cpp",
+      "name": "llama.cpp",
+      "categories": [
+        "ai",
+        "local"
+      ],
+      "tags": [
+        "llm",
+        "inference",
+        "cli"
+      ],
+      "summary": "LLM inference in C/C++",
+      "description": "LLM inference in C/C++",
+      "homepage": "https://github.com/search?q=llama.cpp",
+      "install_hint": "#llama.cpp",
+      "exec_name": "llama-cli",
+      "package": "llama.cpp",
+      "fit_source": "native"
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "categories": [
+        "ai",
+        "server"
+      ],
+      "tags": [
+        "llm",
+        "ui",
+        "self-hosted"
+      ],
+      "summary": "User-friendly self-hosted AI interface",
+      "description": "User-friendly self-hosted AI interface",
+      "homepage": "https://github.com/search?q=Open WebUI",
+      "install_hint": "#open-webui",
+      "exec_name": "open-webui",
+      "package": "open-webui",
+      "fit_source": "native"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "categories": [
+        "ai",
+        "dev"
+      ],
+      "tags": [
+        "agent",
+        "coding",
+        "cli"
+      ],
+      "summary": "Open-source terminal coding agent",
+      "description": "Open-source terminal coding agent",
+      "homepage": "https://github.com/search?q=OpenCode",
+      "install_hint": "#opencode",
+      "exec_name": "opencode",
+      "package": "opencode",
+      "fit_source": "native"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "categories": [
+        "ai",
+        "dev"
+      ],
+      "tags": [
+        "agent",
+        "coding",
+        "cli"
+      ],
+      "summary": "AI pair programming in your terminal",
+      "description": "AI pair programming in your terminal",
+      "homepage": "https://github.com/search?q=Aider",
+      "install_hint": "#aider-chat",
+      "exec_name": "aider",
+      "package": "aider-chat",
+      "fit_source": "native"
+    },
+    {
+      "id": "fabric",
+      "name": "Fabric",
+      "categories": [
+        "ai",
+        "cli"
+      ],
+      "tags": [
+        "llm",
+        "patterns",
+        "cli"
+      ],
+      "summary": "AI augmentation framework",
+      "description": "AI augmentation framework",
+      "homepage": "https://github.com/search?q=Fabric",
+      "install_hint": "#fabric",
+      "exec_name": "fabric",
+      "package": "fabric",
+      "fit_source": "native"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "categories": [
+        "ai",
+        "image"
+      ],
+      "tags": [
+        "image",
+        "diffusion",
+        "gui"
+      ],
+      "summary": "Powerful modular diffusion model GUI",
+      "description": "Powerful modular diffusion model GUI",
+      "homepage": "https://github.com/search?q=ComfyUI",
+      "install_hint": "#comfyui",
+      "exec_name": "comfyui",
+      "package": "comfyui",
+      "fit_source": "native"
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "categories": [
+        "ai",
+        "agent"
+      ],
+      "tags": [
+        "agent",
+        "llm",
+        "cli"
+      ],
+      "summary": "Nous Research agent harness",
+      "description": "Nous Research agent harness",
+      "homepage": "https://github.com/search?q=Hermes Agent",
+      "install_hint": "#hermes-agent",
+      "exec_name": "hermes",
+      "package": "hermes-agent",
+      "fit_source": "native"
+    },
+    {
+      "id": "hyprland",
+      "name": "Hyprland",
+      "categories": [
+        "desktop",
+        "wm"
+      ],
+      "tags": [
+        "wayland",
+        "tiling",
+        "compositor"
+      ],
+      "summary": "Dynamic tiling Wayland compositor",
+      "description": "Dynamic tiling Wayland compositor",
+      "homepage": "https://github.com/search?q=Hyprland",
+      "install_hint": "#hyprland",
+      "exec_name": "hyprland",
+      "package": "hyprland",
+      "fit_source": "native"
+    },
+    {
+      "id": "sway",
+      "name": "Sway",
+      "categories": [
+        "desktop",
+        "wm"
+      ],
+      "tags": [
+        "wayland",
+        "tiling",
+        "compositor"
+      ],
+      "summary": "Tiling Wayland compositor",
+      "description": "Tiling Wayland compositor",
+      "homepage": "https://github.com/search?q=Sway",
+      "install_hint": "#sway",
+      "exec_name": "sway",
+      "package": "sway",
+      "fit_source": "native"
+    },
+    {
+      "id": "waybar",
+      "name": "Waybar",
+      "categories": [
+        "desktop",
+        "status"
+      ],
+      "tags": [
+        "wayland",
+        "bar",
+        "status"
+      ],
+      "summary": "Highly customizable Wayland bar",
+      "description": "Highly customizable Wayland bar",
+      "homepage": "https://github.com/search?q=Waybar",
+      "install_hint": "#waybar",
+      "exec_name": "waybar",
+      "package": "waybar",
+      "fit_source": "native"
+    },
+    {
+      "id": "rofi",
+      "name": "Rofi",
+      "categories": [
+        "desktop",
+        "launcher"
+      ],
+      "tags": [
+        "x11",
+        "launcher"
+      ],
+      "summary": "Window switcher and application launcher",
+      "description": "Window switcher and application launcher",
+      "homepage": "https://github.com/search?q=Rofi",
+      "install_hint": "#rofi",
+      "exec_name": "rofi",
+      "package": "rofi",
+      "fit_source": "native"
+    },
+    {
+      "id": "wofi",
+      "name": "Wofi",
+      "categories": [
+        "desktop",
+        "launcher"
+      ],
+      "tags": [
+        "wayland",
+        "launcher"
+      ],
+      "summary": "Launcher/menu program for wlroots",
+      "description": "Launcher/menu program for wlroots",
+      "homepage": "https://github.com/search?q=Wofi",
+      "install_hint": "#wofi",
+      "exec_name": "wofi",
+      "package": "wofi",
+      "fit_source": "native"
+    },
+    {
+      "id": "fuzzel",
+      "name": "Fuzzel",
+      "categories": [
+        "desktop",
+        "launcher"
+      ],
+      "tags": [
+        "wayland",
+        "launcher"
+      ],
+      "summary": "Application launcher for wlroots",
+      "description": "Application launcher for wlroots",
+      "homepage": "https://github.com/search?q=Fuzzel",
+      "install_hint": "#fuzzel",
+      "exec_name": "fuzzel",
+      "package": "fuzzel",
+      "fit_source": "native"
+    },
+    {
+      "id": "mako",
+      "name": "Mako",
+      "categories": [
+        "desktop",
+        "notification"
+      ],
+      "tags": [
+        "wayland",
+        "notifications"
+      ],
+      "summary": "Lightweight notification daemon",
+      "description": "Lightweight notification daemon",
+      "homepage": "https://github.com/search?q=Mako",
+      "install_hint": "#mako",
+      "exec_name": "mako",
+      "package": "mako",
+      "fit_source": "native"
+    },
+    {
+      "id": "dunst",
+      "name": "Dunst",
+      "categories": [
+        "desktop",
+        "notification"
+      ],
+      "tags": [
+        "x11",
+        "notifications"
+      ],
+      "summary": "Lightweight notification daemon",
+      "description": "Lightweight notification daemon",
+      "homepage": "https://github.com/search?q=Dunst",
+      "install_hint": "#dunst",
+      "exec_name": "dunst",
+      "package": "dunst",
+      "fit_source": "native"
+    },
+    {
+      "id": "kitty",
+      "name": "Kitty",
+      "categories": [
+        "terminal"
+      ],
+      "tags": [
+        "terminal",
+        "gpu",
+        "cli"
+      ],
+      "summary": "Fast feature-rich GPU terminal",
+      "description": "Fast feature-rich GPU terminal",
+      "homepage": "https://github.com/search?q=Kitty",
+      "install_hint": "#kitty",
+      "exec_name": "kitty",
+      "package": "kitty",
+      "fit_source": "native"
+    },
+    {
+      "id": "alacritty",
+      "name": "Alacritty",
+      "categories": [
+        "terminal"
+      ],
+      "tags": [
+        "terminal",
+        "gpu",
+        "cli"
+      ],
+      "summary": "Cross-platform OpenGL terminal emulator",
+      "description": "Cross-platform OpenGL terminal emulator",
+      "homepage": "https://github.com/search?q=Alacritty",
+      "install_hint": "#alacritty",
+      "exec_name": "alacritty",
+      "package": "alacritty",
+      "fit_source": "native"
+    },
+    {
+      "id": "foot",
+      "name": "Foot",
+      "categories": [
+        "terminal"
+      ],
+      "tags": [
+        "terminal",
+        "wayland",
+        "cli"
+      ],
+      "summary": "Fast lightweight Wayland terminal",
+      "description": "Fast lightweight Wayland terminal",
+      "homepage": "https://github.com/search?q=Foot",
+      "install_hint": "#foot",
+      "exec_name": "foot",
+      "package": "foot",
+      "fit_source": "native"
+    },
+    {
+      "id": "wezterm",
+      "name": "WezTerm",
+      "categories": [
+        "terminal"
+      ],
+      "tags": [
+        "terminal",
+        "gpu",
+        "cli"
+      ],
+      "summary": "GPU-accelerated cross-platform terminal",
+      "description": "GPU-accelerated cross-platform terminal",
+      "homepage": "https://github.com/search?q=WezTerm",
+      "install_hint": "#wezterm",
+      "exec_name": "wezterm",
+      "package": "wezterm",
+      "fit_source": "native"
+    },
+    {
+      "id": "ghostty",
+      "name": "Ghostty",
+      "categories": [
+        "terminal"
+      ],
+      "tags": [
+        "terminal",
+        "gpu",
+        "cli"
+      ],
+      "summary": "Fast native terminal emulator",
+      "description": "Fast native terminal emulator",
+      "homepage": "https://github.com/search?q=Ghostty",
+      "install_hint": "#ghostty",
+      "exec_name": "ghostty",
+      "package": "ghostty",
+      "fit_source": "native"
+    },
+    {
+      "id": "lemurs",
+      "name": "Lemurs",
+      "categories": [
+        "desktop",
+        "login"
+      ],
+      "tags": [
+        "login-manager",
+        "rust"
+      ],
+      "summary": "Customizable TUI display/login manager",
+      "description": "Customizable TUI display/login manager",
+      "homepage": "https://github.com/search?q=Lemurs",
+      "install_hint": "#lemurs",
+      "exec_name": "lemurs",
+      "package": "lemurs",
+      "fit_source": "native"
+    },
+    {
+      "id": "jless",
+      "name": "jless",
+      "categories": [
+        "json"
+      ],
+      "tags": [
+        "json",
+        "viewer",
+        "cli"
+      ],
+      "summary": "Command-line JSON viewer",
+      "description": "Command-line JSON viewer",
+      "homepage": "https://github.com/search?q=jless",
+      "install_hint": "#jless",
+      "exec_name": "jless",
+      "package": "jless",
+      "fit_source": "native"
+    },
+    {
+      "id": "gron",
+      "name": "gron",
+      "categories": [
+        "json"
+      ],
+      "tags": [
+        "json",
+        "flatten",
+        "cli"
+      ],
+      "summary": "Make JSON greppable",
+      "description": "Make JSON greppable",
+      "homepage": "https://github.com/search?q=gron",
+      "install_hint": "#gron",
+      "exec_name": "gron",
+      "package": "gron",
+      "fit_source": "native"
+    },
+    {
+      "id": "choose",
+      "name": "choose",
+      "categories": [
+        "text"
+      ],
+      "tags": [
+        "cut",
+        "select",
+        "cli"
+      ],
+      "summary": "Human-friendly alternative to cut/awk",
+      "description": "Human-friendly alternative to cut/awk",
+      "homepage": "https://github.com/search?q=choose",
+      "install_hint": "#choose",
+      "exec_name": "choose",
+      "package": "choose",
+      "fit_source": "native"
+    },
+    {
+      "id": "grex",
+      "name": "grex",
+      "categories": [
+        "regex",
+        "text"
+      ],
+      "tags": [
+        "regex",
+        "generate",
+        "cli"
+      ],
+      "summary": "Generate regular expressions from examples",
+      "description": "Generate regular expressions from examples",
+      "homepage": "https://github.com/search?q=grex",
+      "install_hint": "#grex",
+      "exec_name": "grex",
+      "package": "grex",
+      "fit_source": "native"
+    },
+    {
+      "id": "lychee",
+      "name": "lychee",
+      "categories": [
+        "link",
+        "http"
+      ],
+      "tags": [
+        "links",
+        "checker",
+        "cli"
+      ],
+      "summary": "Fast link checker",
+      "description": "Fast link checker",
+      "homepage": "https://github.com/search?q=lychee",
+      "install_hint": "#lychee",
+      "exec_name": "lychee",
+      "package": "lychee",
+      "fit_source": "native"
+    },
+    {
+      "id": "mosh",
+      "name": "Mosh",
+      "categories": [
+        "network",
+        "ssh"
+      ],
+      "tags": [
+        "ssh",
+        "mobile",
+        "cli"
+      ],
+      "summary": "Remote terminal that supports intermittent connectivity",
+      "description": "Remote terminal application with roaming and predictive echo",
+      "homepage": "https://mosh.org",
+      "install_hint": "#mosh",
+      "exec_name": "mosh",
+      "package": "mosh",
+      "fit_source": "native"
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "categories": [
+        "media",
+        "video"
+      ],
+      "tags": [
+        "video",
+        "transcode",
+        "gui"
+      ],
+      "summary": "Open-source video transcoder",
+      "description": "Tool for converting video between formats",
+      "homepage": "https://handbrake.fr",
+      "install_hint": "#handbrake",
+      "exec_name": "handbrake",
+      "package": "handbrake",
+      "fit_source": "native"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "summary": "Container build and runtime platform",
+      "description": "Container engine and CLI for building, running and inspecting containers.",
+      "categories": [
+        "container"
+      ],
+      "tags": [
+        "container",
+        "docker",
+        "devops"
+      ],
+      "homepage": "https://www.docker.com",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "docker",
+      "package": "docker",
+      "kind": "cli"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "summary": "Advanced open-source relational database",
+      "description": "SQL database with extensions, JSONB and strong correctness.",
+      "categories": [
+        "database"
+      ],
+      "tags": [
+        "database",
+        "sql",
+        "postgres",
+        "server"
+      ],
+      "homepage": "https://www.postgresql.org",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "postgresql",
+      "package": "postgresql",
+      "kind": "cli"
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "summary": "In-memory data store and cache",
+      "description": "Key-value store used for caching, queues and ephemeral state.",
+      "categories": [
+        "database"
+      ],
+      "tags": [
+        "database",
+        "cache",
+        "key-value",
+        "server"
+      ],
+      "homepage": "https://redis.io",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "redis",
+      "package": "redis",
+      "kind": "cli"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "summary": "Metrics dashboards and alerting",
+      "description": "Dashboards and alerting across Prometheus, Loki and SQL sources.",
+      "categories": [
+        "monitoring"
+      ],
+      "tags": [
+        "monitoring",
+        "metrics",
+        "dashboard",
+        "observability"
+      ],
+      "homepage": "https://grafana.com",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "grafana",
+      "package": "grafana",
+      "kind": "cli"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "summary": "Metrics scraping and alerting",
+      "description": "Time-series metrics collection, PromQL and alert rules.",
+      "categories": [
+        "monitoring"
+      ],
+      "tags": [
+        "monitoring",
+        "metrics",
+        "observability",
+        "alerting"
+      ],
+      "homepage": "https://prometheus.io",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "prometheus",
+      "package": "prometheus",
+      "kind": "cli"
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "summary": "S3-compatible object storage",
+      "description": "Self-hosted object storage with an S3-compatible API.",
+      "categories": [
+        "selfhosted"
+      ],
+      "tags": [
+        "storage",
+        "object-storage",
+        "s3",
+        "server"
+      ],
+      "homepage": "https://min.io",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "minio",
+      "package": "minio",
+      "kind": "cli"
+    },
+    {
+      "id": "rustup",
+      "name": "rustup",
+      "summary": "Rust toolchain manager",
+      "description": "Install and switch Rust toolchains and targets.",
+      "categories": [
+        "dev"
+      ],
+      "tags": [
+        "rust",
+        "toolchain",
+        "compiler",
+        "cli"
+      ],
+      "homepage": "https://rustup.rs",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "rustup",
+      "package": "rustup",
+      "kind": "cli"
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo",
+      "summary": "Rust package manager and build tool",
+      "description": "Build, test, document and publish Rust packages.",
+      "categories": [
+        "dev"
+      ],
+      "tags": [
+        "rust",
+        "build",
+        "packages",
+        "cli"
+      ],
+      "homepage": "https://doc.rust-lang.org/cargo",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "cargo",
+      "package": "cargo",
+      "kind": "cli"
+    },
+    {
+      "id": "kubectl",
+      "name": "kubectl",
+      "summary": "Kubernetes command-line tool",
+      "description": "Inspect and manage Kubernetes clusters and workloads.",
+      "categories": [
+        "devops"
+      ],
+      "tags": [
+        "kubernetes",
+        "containers",
+        "devops",
+        "cli"
+      ],
+      "homepage": "https://kubernetes.io/docs/reference/kubectl",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "kubectl",
+      "package": "kubectl",
+      "kind": "cli"
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "summary": "Infrastructure as code",
+      "description": "Declarative provisioning for cloud and local infrastructure.",
+      "categories": [
+        "devops"
+      ],
+      "tags": [
+        "iac",
+        "cloud",
+        "devops",
+        "cli"
+      ],
+      "homepage": "https://www.terraform.io",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "terraform",
+      "package": "terraform",
+      "kind": "cli"
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "summary": "Agentless configuration management",
+      "description": "Automate servers and configuration with SSH and playbooks.",
+      "categories": [
+        "devops"
+      ],
+      "tags": [
+        "automation",
+        "configuration",
+        "ssh",
+        "devops"
+      ],
+      "homepage": "https://www.ansible.com",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "ansible",
+      "package": "ansible",
+      "kind": "cli"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "summary": "Local-first Markdown knowledge base",
+      "description": "Linked Markdown notes with powerful search and graph view.",
+      "categories": [
+        "notes"
+      ],
+      "tags": [
+        "notes",
+        "markdown",
+        "knowledge",
+        "pkm"
+      ],
+      "homepage": "https://obsidian.md",
+      "install_hint": "",
+      "fit_source": "flatpak",
+      "exec_name": "obsidian",
+      "package": "",
+      "kind": "gui"
+    },
+    {
+      "id": "zettlr",
+      "name": "Zettlr",
+      "summary": "Markdown editor for researchers",
+      "description": "Notes, citations and writing environment for Markdown files.",
+      "categories": [
+        "notes"
+      ],
+      "tags": [
+        "notes",
+        "markdown",
+        "editor",
+        "writing"
+      ],
+      "homepage": "https://www.zettlr.com",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "zettlr",
+      "package": "zettlr",
+      "kind": "cli"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo",
+      "summary": "Fast static site generator",
+      "description": "Build static websites from Markdown with Go templates.",
+      "categories": [
+        "web"
+      ],
+      "tags": [
+        "static-site",
+        "web",
+        "markdown",
+        "cli"
+      ],
+      "homepage": "https://gohugo.io",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "hugo",
+      "package": "hugo",
+      "kind": "cli"
+    },
+    {
+      "id": "zola",
+      "name": "Zola",
+      "summary": "Rust static site generator",
+      "description": "Single-binary static site generator with Markdown and shortcodes.",
+      "categories": [
+        "web"
+      ],
+      "tags": [
+        "static-site",
+        "web",
+        "markdown",
+        "rust"
+      ],
+      "homepage": "https://www.getzola.org",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "zola",
+      "package": "zola",
+      "kind": "cli"
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "summary": "Mesh VPN built on WireGuard",
+      "description": "Private network access between devices and servers.",
+      "categories": [
+        "network"
+      ],
+      "tags": [
+        "vpn",
+        "network",
+        "wireguard",
+        "security"
+      ],
+      "homepage": "https://tailscale.com",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "tailscale",
+      "package": "tailscale",
+      "kind": "cli"
+    },
+    {
+      "id": "wireguard",
+      "name": "WireGuard",
+      "summary": "Fast modern VPN tunnel",
+      "description": "Simple, fast VPN built into the Linux kernel.",
+      "categories": [
+        "network"
+      ],
+      "tags": [
+        "vpn",
+        "network",
+        "security",
+        "wireguard"
+      ],
+      "homepage": "https://www.wireguard.com",
+      "install_hint": "",
+      "fit_source": "native",
+      "exec_name": "wg",
+      "package": "wireguard",
+      "kind": "cli"
+    }
+  ],
+  "relations": [
+    {
+      "from": "grep",
+      "to": "ripgrep",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "grep",
+      "to": "ast-grep",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "cat",
+      "to": "bat",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "cat",
+      "to": "glow",
+      "kind": "suggests",
+      "weight": 0.3
+    },
+    {
+      "from": "find",
+      "to": "fd",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "find",
+      "to": "ripgrep",
+      "kind": "suggests",
+      "weight": 0.3
+    },
+    {
+      "from": "ls",
+      "to": "eza",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "ls",
+      "to": "yazi",
+      "kind": "suggests",
+      "weight": 0.4
+    },
+    {
+      "from": "du",
+      "to": "dust",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "df",
+      "to": "duf",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "top",
+      "to": "htop",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "top",
+      "to": "bottom",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "top",
+      "to": "procs",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "ps",
+      "to": "procs",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "ps",
+      "to": "bottom",
+      "kind": "suggests",
+      "weight": 0.4
+    },
+    {
+      "from": "sed",
+      "to": "sd",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "awk",
+      "to": "sd",
+      "kind": "suggests",
+      "weight": 0.4
+    },
+    {
+      "from": "awk",
+      "to": "choose",
+      "kind": "suggests",
+      "weight": 0.4
+    },
+    {
+      "from": "curl",
+      "to": "httpie",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "curl",
+      "to": "xh",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "curl",
+      "to": "hurl",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "git",
+      "to": "lazygit",
+      "kind": "suggests",
+      "weight": 0.6
+    },
+    {
+      "from": "git",
+      "to": "gitui",
+      "kind": "suggests",
+      "weight": 0.6
+    },
+    {
+      "from": "git",
+      "to": "jj",
+      "kind": "alternative",
+      "weight": 0.7
+    },
+    {
+      "from": "git",
+      "to": "difftastic",
+      "kind": "suggests",
+      "weight": 0.4
+    },
+    {
+      "from": "git",
+      "to": "gh",
+      "kind": "suggests",
+      "weight": 0.3
+    },
+    {
+      "from": "vim",
+      "to": "neovim",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "vim",
+      "to": "helix",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "vim",
+      "to": "micro",
+      "kind": "alternative",
+      "weight": 0.6
+    },
+    {
+      "from": "nano",
+      "to": "micro",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "nano",
+      "to": "neovim",
+      "kind": "suggests",
+      "weight": 0.4
+    },
+    {
+      "from": "tmux",
+      "to": "zellij",
+      "kind": "alternative",
+      "weight": 1.0
+    },
+    {
+      "from": "diff",
+      "to": "difftastic",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "diff",
+      "to": "delta",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "rsync",
+      "to": "rclone",
+      "kind": "alternative",
+      "weight": 0.6
+    },
+    {
+      "from": "tar",
+      "to": "restic",
+      "kind": "suggests",
+      "weight": 0.3
+    },
+    {
+      "from": "tail",
+      "to": "lnav",
+      "kind": "suggests",
+      "weight": 0.6
+    },
+    {
+      "from": "jq",
+      "to": "yq",
+      "kind": "similar_to",
+      "weight": 0.5
+    },
+    {
+      "from": "jq",
+      "to": "fx",
+      "kind": "alternative",
+      "weight": 0.7
+    },
+    {
+      "from": "jq",
+      "to": "jless",
+      "kind": "alternative",
+      "weight": 0.5
+    },
+    {
+      "from": "yq",
+      "to": "jq",
+      "kind": "similar_to",
+      "weight": 0.5
+    },
+    {
+      "from": "archivebox",
+      "to": "karakeep",
+      "kind": "similar_to",
+      "weight": 0.5
+    },
+    {
+      "from": "archivebox",
+      "to": "linkwarden",
+      "kind": "similar_to",
+      "weight": 0.5
+    },
+    {
+      "from": "wallabag",
+      "to": "freshrss",
+      "kind": "similar_to",
+      "weight": 0.4
+    },
+    {
+      "from": "wallabag",
+      "to": "miniflux",
+      "kind": "similar_to",
+      "weight": 0.4
+    },
+    {
+      "from": "neovim",
+      "to": "helix",
+      "kind": "alternative",
+      "weight": 0.7
+    },
+    {
+      "from": "neovim",
+      "to": "zed",
+      "kind": "alternative",
+      "weight": 0.5
+    },
+    {
+      "from": "ssh",
+      "to": "mosh",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "ffmpeg",
+      "to": "handbrake",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "docker",
+      "to": "lazydocker",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "docker",
+      "to": "podman",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "podman",
+      "to": "k9s",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "git",
+      "to": "delta",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "xh",
+      "to": "httpie",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "obsidian",
+      "to": "logseq",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "obsidian",
+      "to": "zettlr",
+      "kind": "similar_to",
+      "weight": 0.8
+    },
+    {
+      "from": "gitea",
+      "to": "forgejo",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "nginx",
+      "to": "caddy",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "caddy",
+      "to": "traefik",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "restic",
+      "to": "borgbackup",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "mpv",
+      "to": "ffmpeg",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "ffmpeg",
+      "to": "yt-dlp",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "vim",
+      "to": "neovim",
+      "kind": "similar_to",
+      "weight": 0.8
+    },
+    {
+      "from": "kubectl",
+      "to": "k9s",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "docker",
+      "to": "kubectl",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "zellij",
+      "to": "tmux",
+      "kind": "alternative",
+      "weight": 0.8
+    },
+    {
+      "from": "bottom",
+      "to": "procs",
+      "kind": "similar_to",
+      "weight": 0.8
+    },
+    {
+      "from": "restic",
+      "to": "syncthing",
+      "kind": "suggests",
+      "weight": 0.5
+    },
+    {
+      "from": "jellyfin",
+      "to": "immich",
+      "kind": "suggests",
+      "weight": 0.5
+    }
+  ]
+}

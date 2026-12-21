@@ -1,0 +1,28 @@
+[Unit]
+Description=recce public software usage observatory (Axum + Leptos + Postgres)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=alvaro
+Group=alvaro
+WorkingDirectory=/home/alvaro/services/recce-site
+EnvironmentFile=/home/alvaro/services/recce-site/recce-site.env
+ExecStart=/home/alvaro/services/recce-site/recce-site
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectControlGroups=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=512M
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

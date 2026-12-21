@@ -1,0 +1,54 @@
+# recce — public software usage observatory at recce.polarisocial.xyz
+# Terminates TLS at Cloudflare; cloudflared forwards to loopback nginx :8101 -> app :8102.
+map $http_cf_connecting_ip $recce_client {
+    ""      $binary_remote_addr;
+    default $http_cf_connecting_ip;
+}
+limit_req_zone $recce_client zone=recce_write:10m rate=120r/m;
+limit_req_zone $recce_client zone=recce_read:10m rate=600r/m;
+
+server {
+    listen 8101;
+    listen [::]:8101;
+    server_name recce.polarisocial.xyz;
+
+    client_max_body_size 2m;
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_min_length 512;
+    gzip_types text/plain text/css application/json application/javascript image/svg+xml;
+
+    location ~ ^/v1/(snapshots|feedback|pkgstats|forget)$ {
+        limit_req zone=recce_write burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 30s;
+        proxy_set_header Accept-Encoding "";
+    }
+
+    location /static/ {
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        expires 1h;
+    }
+
+    location / {
+        limit_req zone=recce_read burst=100 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 30s;
+        proxy_set_header Accept-Encoding "";
+    }
+}

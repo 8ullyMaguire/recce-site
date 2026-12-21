@@ -1,0 +1,67 @@
+# recce-site
+
+Public, privacy-minimized software usage observatory at **https://recce.polarisocial.xyz**.
+Single Rust binary: **Axum + Leptos SSR + PostgreSQL (sqlx)**, no Node runtime, no third-party analytics.
+
+Repository sibling: the local-first CLI/TUI is `/home/alvaro/code/rust/recce`.
+
+## What it answers
+
+- **What tools are used, and how has usage moved over time?** Daily aggregate series with support thresholds.
+- **What over-indexes in a stack or task?** Context cohorts compared with the population baseline via lift = observed / expected, with a pseudocount (a = 20) and Wilson lower confidence bound. Ordering is by `ci_low`, never raw popularity.
+- **What goes with what?** Pairwise co-occurrence lift with suppression below `k_min = 20`.
+- **How do two tools compare?** Adoption baselines, co-adoption lift, shared peers, curated relations.
+- **How do I contribute?** `recce cloud enable https://recce.polarisocial.xyz` after local scanning. `recce cloud preview` prints the exact body first. Inventory-only pkgstats-cli compatibility is accepted at `POST /v1/pkgstats` with blocklists.
+
+## Layout
+
+- `src/main.rs` — startup, migrations, catalog/context seeding, router.
+- `src/api.rs` — public JSON API, admin endpoints, ETags, CSV/JSON export.
+- `src/ingest.rs` — strict snapshot/feedback/pkgstats ingestion, validation, deletion/forget.
+- `src/lift.rs` — `site-lift-v1` aggregates: usage daily, lift edges, co-occurrence, deterministic demo seed.
+- `src/pages.rs` — Leptos SSR shell + server-rendered pages (overview, catalog, software, stacks/tasks, compare, trends, sources, API docs, privacy, status, admin).
+- `src/db.rs`, `src/state.rs`, `src/models.rs`, `src/util.rs` — schema/catalog helpers, state/rate limiting, types, escaping/chart helpers.
+- `migrations/0001_init.sql` — idempotent schema.
+- `assets/catalog.json` — 197 catalog items, 69 curated relations (shared with the CLI).
+- `assets/style.css` — system-font, no-JS stylesheet with light/dark support.
+- `scripts/e2e.sh` — end-to-end HTTP test suite (requires a running instance; optional admin token).
+- `deploy/recce-site.service`, `deploy/recce.nginx`, `deploy/recce-site.env.example` — estate deployment (Postgres local socket, loopback app :8102, nginx :8101, cloudflared rule).
+- `.github/workflows/ci.yml` — tests, release build, check.
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | `postgres:///recce?host=/var/run/postgresql` | Postgres connection |
+| `RECCE_SITE_ADDR` | `127.0.0.1:8055` | listen address (production uses `127.0.0.1:8102`) |
+| `RECCE_SITE_BASE_URL` | `http://127.0.0.1:8055` | public base URL used in docs |
+| `RECCE_K_MIN` | `20` | minimum support for published cells and lift edges |
+| `RECCE_RATE_PER_MIN` | `120` | per-IP write rate limit |
+| `RECCE_SEED_DEMO` | `1` | seed a deterministic synthetic population if no installations exist; set `0` for production-only real data |
+| `RECCE_ADMIN_TOKEN` | empty | Bearer token for `/admin/*`; admin endpoints return 503 if unset |
+
+Secrets live only in the deployment env file (mode 0600). Never commit tokens.
+
+## API summary
+
+Public reads: `GET /v1/health`, `/v1/status`, `/v1/software`, `/v1/software/:slug`, `/v1/stacks`, `/v1/stacks/:slug`, `/v1/tasks/:slug`, `/v1/lift?context=`, `/v1/trends`, `/v1/compare?a=&b=`, `/v1/catalog?since=`, `/v1/export` (JSON), `/v1/export?format=csv`.
+Writes: `POST /v1/snapshots`, `POST /v1/pkgstats`, `POST /v1/feedback`, `DELETE /v1/installations/:id`, `POST /v1/forget`.
+Admin (Bearer): `POST /admin/rebuild`, `/admin/seed-demo`, `/admin/catalog/import`, `/admin/blocklist`; `GET /admin/stats`, `/admin/audit`.
+
+Snapshot payloads are strict (`deny_unknown_fields`): protocol 1, install_id, consent_version 1, catalog_version, optional distro_family/session/window_days/snapshot_id/client_version, tools with id and buckets 0..6, and optional stack ids. One snapshot per installation per day; duplicates are idempotent. Unknown fields return 400. Cells below `k_min` are never stored in public aggregates.
+
+## Privacy model
+
+No raw commands/arguments/titles/paths/env or hostnames are accepted. Only coarse bucket counts, tool ids, distro family, session type and random installation IDs are stored. Installation deletion cascades snapshots and triggers aggregate rebuild. pkgstats imports are inventory-only and excluded from usage/lift evidence; a package blocklist applies before storage and mirrors are ignored. IPs are used transiently for rate limiting; no analytics scripts or cookies.
+
+## Run / test locally
+
+```bash
+export DATABASE_URL='postgres:///recce_test?host=/var/run/postgresql'
+export RECCE_SEED_DEMO=1 RECCE_SITE_ADDR=127.0.0.1:8055
+cargo test
+cargo run --release
+BASE=http://127.0.0.1:8055 RECCE_ADMIN_TOKEN=... ./scripts/e2e.sh
+```
+
+For the thinkcentre estate: build locally with `CARGO_TARGET_DIR` on local disk, `scp` the binary to `/home/alvaro/services/recce-site/recce-site`, install `deploy/recce-site.service` and `deploy/recce.nginx`, seed `/home/alvaro/services/recce-site/recce-site.env`, `systemctl enable --now recce-site`, and add a cloudflared ingress rule `recce.polarisocial.xyz -> http://localhost:8101` plus the proxied CNAME to the tunnel. External DNS/tunnel changes require a Cloudflare API token with DNS + tunnel config permissions.
