@@ -65,3 +65,7 @@ BASE=http://127.0.0.1:8055 RECCE_ADMIN_TOKEN=... ./scripts/e2e.sh
 ```
 
 For the thinkcentre estate: build locally with `CARGO_TARGET_DIR` on local disk, `scp` the binary to `/home/alvaro/services/recce-site/recce-site`, install `deploy/recce-site.service` and `deploy/recce.nginx`, seed `/home/alvaro/services/recce-site/recce-site.env`, `systemctl enable --now recce-site`, and add a cloudflared ingress rule `recce.polarisocial.xyz -> http://localhost:8101` plus the proxied CNAME to the tunnel. External DNS/tunnel changes require a Cloudflare API token with DNS + tunnel config permissions.
+
+## License
+
+GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). See `LICENSE`.
